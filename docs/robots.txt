@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://royvelich.github.io/gtm/sitemap.xml
