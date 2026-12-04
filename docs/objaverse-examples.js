@@ -13,6 +13,7 @@
   let transitioning = false;
   let upcomingImages = [];
   let preloadedPair;
+  const posterSource = pair => `${pair.singlePoster}?v=20261204-first-frame`;
   const observer = new IntersectionObserver(entries => {
     const entry = entries.find(entry => entry.target === video);
     if (!entry) return;
@@ -46,7 +47,7 @@
     const pair = pairs[(index + 1) % pairs.length];
     if (preloadedPair === pair.id) return;
     preloadedPair = pair.id;
-    upcomingImages = [pair.sourceImage, pair.singlePoster, pair.targetImage].map(src => {
+    upcomingImages = [pair.sourceImage, posterSource(pair), pair.targetImage].map(src => {
       const image = new Image();
       image.src = src;
       return image;
@@ -100,7 +101,7 @@
     video.loop = false;
     video.playsInline = true;
     video.preload = 'none';
-    video.poster = pair.singlePoster;
+    video.poster = posterSource(pair);
     video.dataset.src = pair.single;
     video.width = 1248;
     video.height = 1248;
