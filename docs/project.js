@@ -1,8 +1,7 @@
 (() => {
   const video = document.getElementById('teaser-video');
   const toggle = document.getElementById('teaser-toggle');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reducedMotion.matches;
+  let playing = true;
   let visible = false;
   toggle.hidden = false;
   function updateTeaser() {
@@ -18,7 +17,6 @@
     } else video.pause();
   }
   toggle.addEventListener('click', () => { playing = !playing; updateTeaser(); });
-  reducedMotion.addEventListener('change', () => { playing = !reducedMotion.matches; updateTeaser(); });
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
     updateTeaser();
