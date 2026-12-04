@@ -29,6 +29,7 @@ h1 span { color: var(--accent); }
 #teaser-toggle { display: block; margin: 5px 0 0 auto; }
 #teaser-toggle[hidden] { display: none; }
 #method-animation { width: 100%; aspect-ratio: 1450 / 440; }
+.overview-caption { margin: 0 0 26px; font-size: 17px; line-height: 1.7; }
 #method-animation svg { display: block; width: 100%; height: auto; overflow: hidden; }
 #method-toggle { display: block; margin: 5px 0 0 auto; }
 #method-toggle[hidden] { display: none; }
