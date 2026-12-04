@@ -21,7 +21,12 @@
     if (!video) return;
     if (visible && !document.hidden) {
       if (!video.getAttribute('src')) video.src = video.dataset.src;
-      if (!manuallyPaused) video.play().catch(() => {});
+      if (!manuallyPaused) {
+        if (video.ended) {
+          index = (index + 1) % pairs.length;
+          render(true);
+        } else video.play().catch(() => {});
+      }
     } else video.pause();
   }
   function node(tag, className, text) {
@@ -69,7 +74,7 @@
     video.autoplay = true;
     video.muted = true;
     video.defaultMuted = true;
-    video.loop = true;
+    video.loop = false;
     video.playsInline = true;
     video.preload = 'none';
     video.poster = pair.singlePoster;
@@ -79,9 +84,10 @@
     video.setAttribute('aria-label', `${pair.name}: single-view generated video with tracked points`);
     const current = video;
     current.addEventListener('pause', () => {
-      if (current === video && visible && !document.hidden) manuallyPaused = true;
+      if (current === video && visible && !document.hidden && !current.ended) manuallyPaused = true;
     });
     current.addEventListener('play', () => { if (current === video) manuallyPaused = false; });
+    current.addEventListener('ended', () => { if (current === video) updatePlayback(); });
     current.addEventListener('error', () => {
       if (current === video && !media.querySelector('.example-error')) {
         const message = node('p', 'example-error');
