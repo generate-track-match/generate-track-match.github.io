@@ -15,11 +15,12 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204-overview-text">
+  <link rel="stylesheet" href="project.css?v=20261204-objaverse-examples">
   <script defer src="project.js?v=20261204-autoplay"></script>
   <script defer src="method-animation.js?v=20261204"></script>
-  <script defer src="data.js"></script>
-  <script defer src="app.js?v=20261204"></script>
+  <script defer src="data.js?v=20261204-objaverse-examples"></script>
+  <script defer src="app.js?v=20261204-objaverse-examples"></script>
+  <script defer src="objaverse-examples.js?v=20261204"></script>
   <script defer src="qualitative-data.js"></script>
   <script defer src="qualitative.js?v=20261204"></script>
   <script defer src="failures.js"></script>
@@ -67,7 +68,17 @@
       <button id="method-toggle" class="quiet-button" type="button" aria-controls="method-animation" hidden>Pause animation</button>
     </section>
     <section class="results section" id="results" aria-labelledby="results-title">
-      <div class="section-heading"><div><h2 id="results-title">Videos</h2></div></div>
+      <div class="section-heading"><div><h2 id="results-title">Videos and Tracking Examples</h2></div></div>
+      <section class="objaverse-examples" id="objaverse-examples" aria-labelledby="objaverse-title">
+        <h3 id="objaverse-title">Objaverse–AniMatch</h3>
+        <p class="benchmark-description">Our Objaverse–AniMatch benchmark contains 325 pairs of poses from animated 3D assets, including complex structures, multiple objects, and disconnected components.</p>
+        <div class="example-heading"><h4 id="objaverse-pair-name"></h4><div class="example-navigation"><span id="objaverse-position"></span><div class="pager"><button id="objaverse-previous" type="button" aria-label="Previous Objaverse–AniMatch pair">Previous</button><button id="objaverse-next" type="button" aria-label="Next Objaverse–AniMatch pair">Next</button></div></div></div>
+        <div class="correspondence-example" id="objaverse-example" role="group" aria-label="Colored source, tracking video, and colored target"></div>
+        <p class="example-note">Matching colors indicate correspondences. Colored shapes: six seeds · Tracking video: one seed.</p>
+        <p id="objaverse-announcement" class="sr-only" aria-live="polite"></p>
+      </section>
+      <section class="other-video-benchmarks" aria-labelledby="other-videos-title">
+      <h3 id="other-videos-title">Other benchmarks</h3>
       <div id="benchmarks" class="benchmark-buttons" role="group" aria-label="Choose a benchmark"></div>
       <div class="gallery-toolbar">
         <div class="selection"><h3 id="benchmark-title"></h3><p id="pair-count">6 shape pairs</p></div>
@@ -76,6 +87,7 @@
       <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Videos for the selected benchmark"></div>
       <div class="gallery-footer"><p id="position" aria-live="polite">Showing 1–3 of 6</p><div class="pager"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
       <p id="announcement" class="sr-only" aria-live="polite"></p>
+      </section>
     </section>
     <section class="qualitative section" id="qualitative" aria-labelledby="qualitative-title">
       <div class="section-heading"><div><h2 id="qualitative-title">Comparisons</h2></div></div>

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
-  const groups = window.GTM_DATA.groups;
+  const groups = window.GTM_DATA.groups.filter(g => g.id !== 'objaverse-surface');
   const params = new URLSearchParams(location.search);
   let group = groups.find(g => g.id === params.get('benchmark')) || groups[0];
   let mode = params.get('view') === 'single' ? 'single' : 'multi';
