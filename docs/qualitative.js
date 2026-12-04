@@ -9,13 +9,13 @@
   function render() {
     const sheet = group.pages[pageIndex];
     $('#qualitative-benchmark-title').textContent = group.label;
-    $('#qualitative-count').textContent = `${group.count} shape pairs · ${group.pages.length} comparison sheets`;
+    $('#qualitative-count').textContent = `${group.count} pairs`;
     $('#qualitative-benchmarks').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.qualitative === group.id)));
     selector.replaceChildren();
     group.pages.forEach((p, index) => {
       const option = document.createElement('option');
       option.value = index;
-      option.textContent = `${index + 1} of ${group.pages.length} · ${p.pairs.length} pairs`;
+      option.textContent = `${index + 1} of ${group.pages.length}`;
       selector.append(option);
     });
     selector.value = pageIndex;
@@ -27,7 +27,6 @@
     image.sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1400px) calc(100vw - 64px), 1336px';
     for (const id of ['#qualitative-full', '#qualitative-image-link']) $(id).href = sheet.full;
     $('#qualitative-image-link').setAttribute('aria-label', `Open ${group.label} comparison sheet ${pageIndex + 1} at full resolution`);
-    $('#qualitative-caption').textContent = `Sheet ${pageIndex + 1} of ${group.pages.length} · ${sheet.columns.join(' · ')}`;
     $('#qualitative-previous').disabled = pageIndex === 0;
     $('#qualitative-next').disabled = pageIndex === group.pages.length - 1;
   }

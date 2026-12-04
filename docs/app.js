@@ -46,12 +46,10 @@
     visible.clear();
     gallery.replaceChildren();
     $('#benchmark-title').textContent = group.label;
-    $('#pair-count').textContent = `${group.pairs.length} shape pairs`;
+    $('#pair-count').textContent = `${group.pairs.length} pairs`;
     gallery.setAttribute('aria-label', `${group.label}: ${mode === 'multi' ? 'multi-view' : 'single-view'} videos`);
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
     document.querySelectorAll('[data-benchmark]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.benchmark === group.id)));
-    const pending = group.pairs.filter(p => !p[mode]).length;
-    $('#view-note').textContent = mode === 'multi' ? `Nine camera views per pair. Scroll horizontally to explore all ${group.pairs.length} examples.` : pending ? `${pending} single-view depth-trail exports are still being prepared.` : `Original single-view generations of the same ${group.pairs.length} shape pairs. Scroll horizontally to explore.`;
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const v = entry.target;
@@ -79,7 +77,7 @@
         unavailable.append(element('p', '', 'Single-view trail video is being prepared.'), element('small', '', 'Switch to Multi-view to watch this pair.'));
         frame.append(unavailable);
       }
-      card.append(frame, element('h4', '', pair.name), element('p', 'pair-id', pair.shortId));
+      card.append(frame, element('h4', '', pair.name));
       if (pair[mode]) {const link = element('a', 'open-link', 'Open video'); link.href = pair[mode]; link.target = '_blank'; link.rel = 'noopener'; card.append(link);}
       gallery.append(card);
     }

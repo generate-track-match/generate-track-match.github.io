@@ -15,12 +15,12 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=20261204">
   <script defer src="project.js"></script>
   <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261204"></script>
   <script defer src="qualitative-data.js"></script>
-  <script defer src="qualitative.js"></script>
+  <script defer src="qualitative.js?v=20261204"></script>
   <script defer src="failures.js"></script>
 </head>
 <body>
@@ -28,7 +28,6 @@
   <header class="navigation"><a class="wordmark" href="#" aria-label="GTM home">GTM<span class="wordmark-dot">.</span></a><nav aria-label="Page navigation"><a href="#overview">Method</a><a href="#results">Videos</a><a href="#qualitative">Comparisons</a><a href="#failure-cases">Failure cases</a><a href="#citation">Citation</a></nav></header>
   <main>
     <section class="hero" aria-labelledby="paper-title">
-      <p class="eyebrow">From generated motion to 3D correspondence</p>
       <h1 id="paper-title">Generate, Track, Match <span>(GTM)</span></h1>
       <p class="paper-subtitle">Zero-Shot 3D Shape Correspondence<br class="desktop-break"> via Video Generation</p>
       <div class="authors" aria-label="Authors">
@@ -53,78 +52,71 @@
         <a class="resource-link" href="https://github.com/royvelich/gtm" target="_blank" rel="noopener">GitHub</a>
         <a class="resource-link" href="#citation">BibTeX</a>
       </div>
-      <figure class="teaser"><a href="assets/teaser.webp" target="_blank" rel="noopener" aria-label="Open the paper teaser at full size"><img src="assets/teaser.webp" width="2800" height="1012" alt="The main-paper teaser: nine shape pairs, intermediate generated shapes, and colored correspondence trajectories."></a><figcaption>Turn generated motion into dense 3D correspondences, without correspondence-specific training.</figcaption></figure>
+      <figure class="teaser"><a href="assets/teaser.webp" target="_blank" rel="noopener" aria-label="Open the paper teaser at full size"><img src="assets/teaser.webp" width="2800" height="1012" alt="The main-paper teaser: nine shape pairs, intermediate generated shapes, and colored correspondence trajectories."></a></figure>
     </section>
     <section class="abstract section" id="abstract" aria-labelledby="abstract-title">
-      <div class="abstract-heading"><p class="eyebrow">The idea</p><h2 id="abstract-title">Shape matching through motion</h2></div>
-      <div class="abstract-copy"><p class="abstract-lead">What if a video model could help two 3D shapes find their correspondences?</p><p>Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. We show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce <em>Generate, Track, Match</em> (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-specific template, supports meshes and point clouds, and avoids intermediate 3D reconstruction or deformation fitting. Across standard benchmarks, GTM matches or surpasses the state of the art on TOPKIDS, DT4D<sub>r</sub> intra, and SMAL<sub>r</sub>, and outperforms the comparable point-cloud baseline on FAUST<sub>r</sub> and SCAPE<sub>r</sub>. We further introduce Objaverse-Animatch, a benchmark of complex animated assets, where GTM substantially outperforms all evaluated baselines.</p></div>
+      <div class="abstract-heading"><h2 id="abstract-title">Overview</h2></div>
+      <div class="abstract-copy"><p>GTM matches 3D shapes by generating a video between them, tracking points through it, and combining correspondences across views and seeds. It works on meshes and point clouds without correspondence-specific training. We also introduce Objaverse-Animatch, a benchmark of complex animated shapes.</p></div>
     </section>
     <section class="overview section" id="overview" aria-labelledby="overview-title">
-      <div class="section-heading"><h2 id="overview-title">Method overview</h2><p>Generate a transition. Track motion. Recover correspondences.</p></div>
+      <div class="section-heading"><h2 id="overview-title">Method</h2></div>
       <a href="assets/overview.webp" target="_blank" rel="noopener" aria-label="Open the method overview at full size"><img src="assets/overview.webp" width="3200" height="984" loading="lazy" alt="The paper's method overview, illustrating shape rendering, video generation, tracking, and correspondence recovery."></a>
-      <div class="method-steps">
-        <div><h3>Generate</h3><p>Coarsely align the shapes and render them from shared viewpoints. Generate a video transition between the source and target renderings.</p></div>
-        <div><h3>Track</h3><p>Follow projected source points through the generated video using a pretrained point tracker.</p></div>
-        <div><h3>Match</h3><p>Lift the tracked endpoints back to 3D and combine predictions across views and seeds into a dense correspondence map.</p></div>
-      </div>
     </section>
     <section class="results section" id="results" aria-labelledby="results-title">
-      <div class="section-heading"><div><p class="eyebrow">Explore the benchmarks</p><h2 id="results-title">Video generation and tracking</h2></div><p>We generate videos between source and target shapes and track points throughout each sequence. Colored trails visualize the resulting tracking data over time.</p></div>
+      <div class="section-heading"><div><h2 id="results-title">Videos</h2></div></div>
       <div id="benchmarks" class="benchmark-buttons" role="group" aria-label="Choose a benchmark"></div>
       <div class="gallery-toolbar">
         <div class="selection"><h3 id="benchmark-title"></h3><p id="pair-count">6 shape pairs</p></div>
         <div class="toolbar-controls"><div class="segmented" role="group" aria-label="Video view"><button type="button" data-view="single" aria-pressed="false">Single-view</button><button type="button" data-view="multi" aria-pressed="true">Multi-view</button></div><button class="quiet-button" id="play-toggle" type="button">Pause videos</button></div>
       </div>
-      <p class="view-note" id="view-note"></p>
       <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Videos for the selected benchmark"></div>
       <div class="gallery-footer"><p id="position" aria-live="polite">Showing 1–3 of 6</p><div class="pager"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
-      <p class="trail-note">Each trail shows the recent path of a tracked point. Trails fade and taper with age, darken with depth, and use estimated depth to account for surface occlusion.</p>
       <p id="announcement" class="sr-only" aria-live="polite"></p>
     </section>
     <section class="qualitative section" id="qualitative" aria-labelledby="qualitative-title">
-      <div class="section-heading"><div><p class="eyebrow">Colored correspondences</p><h2 id="qualitative-title">Qualitative results</h2></div><p>Shape-pair comparisons from the paper and supplementary material, across every benchmark.</p></div>
+      <div class="section-heading"><div><h2 id="qualitative-title">Comparisons</h2></div></div>
       <div id="qualitative-benchmarks" class="benchmark-buttons" role="group" aria-label="Choose a qualitative benchmark"></div>
       <div class="gallery-toolbar">
         <div class="selection"><h3 id="qualitative-benchmark-title"></h3><p id="qualitative-count"></p></div>
-        <a id="qualitative-full" class="full-image-link" target="_blank" rel="noopener">Open full-resolution image</a>
+        <a id="qualitative-full" class="full-image-link" target="_blank" rel="noopener">Full resolution</a>
       </div>
-      <p class="view-note">Colors on the target are transferred to the source using each method’s predicted correspondences. Consistent colors indicate matching regions.</p>
-      <div class="qualitative-pages"><label for="qualitative-page">Comparison sheet</label><select id="qualitative-page"></select><div class="pager"><button id="qualitative-previous" type="button">Previous</button><button id="qualitative-next" type="button">Next</button></div></div>
-      <figure class="qualitative-sheet"><a id="qualitative-image-link" target="_blank" rel="noopener"><img id="qualitative-image" loading="lazy" alt=""></a><figcaption id="qualitative-caption" aria-live="polite"></figcaption></figure>
+      <p class="view-note">Matching colors indicate corresponding regions.</p>
+      <div class="qualitative-pages"><label for="qualitative-page">Sheet</label><select id="qualitative-page"></select><div class="pager"><button id="qualitative-previous" type="button">Previous</button><button id="qualitative-next" type="button">Next</button></div></div>
+      <figure class="qualitative-sheet"><a id="qualitative-image-link" target="_blank" rel="noopener"><img id="qualitative-image" loading="lazy" alt=""></a></figure>
     </section>
     <!-- FAILURE CASES START -->
     <section class="failures section" id="failure-cases" aria-labelledby="failure-title">
-      <div class="section-heading"><div><p class="eyebrow">Limitations in practice</p><h2 id="failure-title">Failure cases</h2></div><p>Four high-error shape pairs, showing generated transitions alongside their colored correspondence results.</p></div>
-      <p class="failure-note">These failures mainly arise from poor orientation alignment between the two shapes and video generation failures that incorrectly morph one body part into another. For example, the tail of one shape may morph into a leg of the other, leading to incorrect correspondences.</p>
-      <p class="failure-note">The videos use one generation seed, shown in a single view and a nine-view grid. The colored pairs show the original six-seed GTM results. Matching colors indicate the predicted corresponding regions.</p>
+      <div class="section-heading"><div><h2 id="failure-title">Failure cases</h2></div></div>
+      <p class="failure-note">Poor alignment and video generation errors can produce incorrect matches, such as a tail morphing into a leg.</p>
+      <p class="failure-note">Videos: one seed. Correspondences: six seeds.</p>
 <article class="failure-case" id="failure-surface_dt4d_r_inter_c360_p00" data-pair="surface_dt4d_r_inter_c360_p00">
-      <header class="failure-heading"><div><p class="failure-benchmark">01 / DT4D inter-class</p><h3>drake/InvertedDoubleKickToKipUp183 → crypto/StandingReactLargeFromLeft005</h3></div><p class="failure-pair-id">surface_dt4d_r_inter_c360_p00</p></header>
-      <div class="failure-panels"><div class="failure-media"><h4>Single-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_dt4d_r_inter_c360_p00/single.mp4" poster="assets/failures/surface_dt4d_r_inter_c360_p00/single-poster.webp" aria-label="DT4D inter-class — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_dt4d_r_inter_c360_p00/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_dt4d_r_inter_c360_p00/multi.mp4" poster="assets/failures/surface_dt4d_r_inter_c360_p00/multi-poster.webp" aria-label="DT4D inter-class — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_dt4d_r_inter_c360_p00/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
-        <figure class="failure-correspondence"><h4>Colored correspondences</h4><a href="assets/failures/surface_dt4d_r_inter_c360_p00/correspondences.webp" target="_blank" rel="noopener" aria-label="Open DT4D inter-class correspondence pair at full resolution"><img src="assets/failures/surface_dt4d_r_inter_c360_p00/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="drake/InvertedDoubleKickToKipUp183 → crypto/StandingReactLargeFromLeft005: target reference colors on the left and colors transferred to the source by GTM on the right."></a><figcaption>Target colors transferred to the source.</figcaption></figure>
+      <header class="failure-heading"><div><h3>DT4D inter-class</h3></div></header>
+      <div class="failure-panels"><div class="failure-media"><h4>Single-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_dt4d_r_inter_c360_p00/single.mp4" poster="assets/failures/surface_dt4d_r_inter_c360_p00/single-poster.webp" aria-label="DT4D inter-class — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_dt4d_r_inter_c360_p00/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_dt4d_r_inter_c360_p00/multi.mp4" poster="assets/failures/surface_dt4d_r_inter_c360_p00/multi-poster.webp" aria-label="DT4D inter-class — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_dt4d_r_inter_c360_p00/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
+        <figure class="failure-correspondence"><h4>Correspondences</h4><a href="assets/failures/surface_dt4d_r_inter_c360_p00/correspondences.webp" target="_blank" rel="noopener" aria-label="Open DT4D inter-class correspondence pair at full resolution"><img src="assets/failures/surface_dt4d_r_inter_c360_p00/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="drake/InvertedDoubleKickToKipUp183 → crypto/StandingReactLargeFromLeft005: target reference colors on the left and colors transferred to the source by GTM on the right."></a></figure>
       </div>
     </article>
 <article class="failure-case" id="failure-pointcloud_scape_r_c032_p04" data-pair="pointcloud_scape_r_c032_p04">
-      <header class="failure-heading"><div><p class="failure-benchmark">02 / SCAPE point clouds</p><h3>mesh065 → mesh064</h3></div><p class="failure-pair-id">pointcloud_scape_r_c032_p04</p></header>
-      <div class="failure-panels"><div class="failure-media"><h4>Single-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/pointcloud_scape_r_c032_p04/single.mp4" poster="assets/failures/pointcloud_scape_r_c032_p04/single-poster.webp" aria-label="SCAPE — point cloud: Single-view video"></video></div><a class="open-link" href="assets/failures/pointcloud_scape_r_c032_p04/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/pointcloud_scape_r_c032_p04/multi.mp4" poster="assets/failures/pointcloud_scape_r_c032_p04/multi-poster.webp" aria-label="SCAPE — point cloud: Multi-view video"></video></div><a class="open-link" href="assets/failures/pointcloud_scape_r_c032_p04/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
-        <figure class="failure-correspondence"><h4>Colored correspondences</h4><a href="assets/failures/pointcloud_scape_r_c032_p04/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SCAPE point clouds correspondence pair at full resolution"><img src="assets/failures/pointcloud_scape_r_c032_p04/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="mesh065 → mesh064: target reference colors on the left and colors transferred to the source by GTM on the right."></a><figcaption>Target colors transferred to the source.</figcaption></figure>
+      <header class="failure-heading"><div><h3>SCAPE point clouds</h3></div></header>
+      <div class="failure-panels"><div class="failure-media"><h4>Single-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/pointcloud_scape_r_c032_p04/single.mp4" poster="assets/failures/pointcloud_scape_r_c032_p04/single-poster.webp" aria-label="SCAPE — point cloud: Single-view video"></video></div><a class="open-link" href="assets/failures/pointcloud_scape_r_c032_p04/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/pointcloud_scape_r_c032_p04/multi.mp4" poster="assets/failures/pointcloud_scape_r_c032_p04/multi-poster.webp" aria-label="SCAPE — point cloud: Multi-view video"></video></div><a class="open-link" href="assets/failures/pointcloud_scape_r_c032_p04/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
+        <figure class="failure-correspondence"><h4>Correspondences</h4><a href="assets/failures/pointcloud_scape_r_c032_p04/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SCAPE point clouds correspondence pair at full resolution"><img src="assets/failures/pointcloud_scape_r_c032_p04/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="mesh065 → mesh064: target reference colors on the left and colors transferred to the source by GTM on the right."></a></figure>
       </div>
     </article>
 <article class="failure-case" id="failure-surface_smal_r_c036_p01" data-pair="surface_smal_r_c036_p01">
-      <header class="failure-heading"><div><p class="failure-benchmark">03 / SMAL</p><h3>cougar 03 → horse 05</h3></div><p class="failure-pair-id">surface_smal_r_c036_p01</p></header>
-      <div class="failure-panels"><div class="failure-media"><h4>Single-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_smal_r_c036_p01/single.mp4" poster="assets/failures/surface_smal_r_c036_p01/single-poster.webp" aria-label="SMAL — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_smal_r_c036_p01/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_smal_r_c036_p01/multi.mp4" poster="assets/failures/surface_smal_r_c036_p01/multi-poster.webp" aria-label="SMAL — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_smal_r_c036_p01/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
-        <figure class="failure-correspondence"><h4>Colored correspondences</h4><a href="assets/failures/surface_smal_r_c036_p01/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SMAL correspondence pair at full resolution"><img src="assets/failures/surface_smal_r_c036_p01/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="cougar 03 → horse 05: target reference colors on the left and colors transferred to the source by GTM on the right."></a><figcaption>Target colors transferred to the source.</figcaption></figure>
+      <header class="failure-heading"><div><h3>SMAL</h3></div></header>
+      <div class="failure-panels"><div class="failure-media"><h4>Single-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_smal_r_c036_p01/single.mp4" poster="assets/failures/surface_smal_r_c036_p01/single-poster.webp" aria-label="SMAL — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_smal_r_c036_p01/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_smal_r_c036_p01/multi.mp4" poster="assets/failures/surface_smal_r_c036_p01/multi-poster.webp" aria-label="SMAL — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_smal_r_c036_p01/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
+        <figure class="failure-correspondence"><h4>Correspondences</h4><a href="assets/failures/surface_smal_r_c036_p01/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SMAL correspondence pair at full resolution"><img src="assets/failures/surface_smal_r_c036_p01/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="cougar 03 → horse 05: target reference colors on the left and colors transferred to the source by GTM on the right."></a></figure>
       </div>
     </article>
 <article class="failure-case" id="failure-surface_shrec19_r_c031_p04" data-pair="surface_shrec19_r_c031_p04">
-      <header class="failure-heading"><div><p class="failure-benchmark">04 / SHREC19</p><h3>28 → 36</h3></div><p class="failure-pair-id">surface_shrec19_r_c031_p04</p></header>
-      <div class="failure-panels"><div class="failure-media"><h4>Single-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_shrec19_r_c031_p04/single.mp4" poster="assets/failures/surface_shrec19_r_c031_p04/single-poster.webp" aria-label="SHREC19 — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_shrec19_r_c031_p04/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view video</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_shrec19_r_c031_p04/multi.mp4" poster="assets/failures/surface_shrec19_r_c031_p04/multi-poster.webp" aria-label="SHREC19 — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_shrec19_r_c031_p04/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
-        <figure class="failure-correspondence"><h4>Colored correspondences</h4><a href="assets/failures/surface_shrec19_r_c031_p04/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SHREC19 correspondence pair at full resolution"><img src="assets/failures/surface_shrec19_r_c031_p04/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="28 → 36: target reference colors on the left and colors transferred to the source by GTM on the right."></a><figcaption>Target colors transferred to the source.</figcaption></figure>
+      <header class="failure-heading"><div><h3>SHREC19</h3></div></header>
+      <div class="failure-panels"><div class="failure-media"><h4>Single-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_shrec19_r_c031_p04/single.mp4" poster="assets/failures/surface_shrec19_r_c031_p04/single-poster.webp" aria-label="SHREC19 — surface: Single-view video"></video></div><a class="open-link" href="assets/failures/surface_shrec19_r_c031_p04/single.mp4" target="_blank" rel="noopener">Open video</a></div><div class="failure-media"><h4>Multi-view</h4><div class="video-frame"><video controls muted loop playsinline preload="none" data-failure-src="assets/failures/surface_shrec19_r_c031_p04/multi.mp4" poster="assets/failures/surface_shrec19_r_c031_p04/multi-poster.webp" aria-label="SHREC19 — surface: Multi-view video"></video></div><a class="open-link" href="assets/failures/surface_shrec19_r_c031_p04/multi.mp4" target="_blank" rel="noopener">Open video</a></div>
+        <figure class="failure-correspondence"><h4>Correspondences</h4><a href="assets/failures/surface_shrec19_r_c031_p04/correspondences.webp" target="_blank" rel="noopener" aria-label="Open SHREC19 correspondence pair at full resolution"><img src="assets/failures/surface_shrec19_r_c031_p04/correspondences-preview.webp" width="1500" height="800" loading="lazy" alt="28 → 36: target reference colors on the left and colors transferred to the source by GTM on the right."></a></figure>
       </div>
     </article>
     </section>
     <!-- FAILURE CASES END -->
     <section class="citation section" id="citation" aria-labelledby="citation-title">
-      <div class="section-heading"><div><p class="eyebrow">Reference</p><h2 id="citation-title">Cite this work</h2></div><button class="copy-button" id="copy-citation" type="button">Copy BibTeX</button></div>
+      <div class="section-heading"><div><h2 id="citation-title">Citation</h2></div><button class="copy-button" id="copy-citation" type="button">Copy BibTeX</button></div>
       <pre><code id="bibtex">@misc{velich2026gtm,
   title  = {Generate, Track, Match (GTM): Zero-Shot 3D Shape
             Correspondence via Video Generation},

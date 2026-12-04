@@ -37,6 +37,7 @@ h1 span { color: var(--accent); }
 .method-steps h3 { font-size: 20px; margin: 0 0 10px; font-weight: 600; }
 .method-steps p { font-size: 16px; line-height: 1.65; color: var(--muted); margin: 0; }
 .section-heading { margin-bottom: 30px; }
+.results .gallery { margin-top: 24px; }
 .section-heading p { font-size: 16px; line-height: 1.6; }
 .section-heading .eyebrow { font-size: 12px; }
 .failure-note { font-size: 16px; line-height: 1.65; max-width: 900px; }
