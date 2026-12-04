@@ -25,6 +25,9 @@ h1 span { color: var(--accent); }
 .resource-link:hover { background: var(--soft); border-color: var(--accent); }
 .resource-link.primary:hover { background: #10585d; }
 .teaser { margin: 44px auto 0; }
+.teaser video { display: block; width: 100%; height: auto; }
+#teaser-toggle { display: block; margin: 5px 0 0 auto; }
+#teaser-toggle[hidden] { display: none; }
 .teaser figcaption { max-width: 680px; margin: 23px auto 0; font-size: 18px; line-height: 1.5; font-weight: 500; }
 .section { margin-top: 64px; padding-top: 50px; }
 .abstract { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 2fr); gap: 65px; align-items: start; }

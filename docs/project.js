@@ -1,4 +1,32 @@
 (() => {
+  const video = document.getElementById('teaser-video');
+  const toggle = document.getElementById('teaser-toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
+  let visible = false;
+  toggle.hidden = false;
+  function updateTeaser() {
+    toggle.textContent = playing ? 'Pause animation' : 'Play animation';
+    if (playing && visible && !document.hidden) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(() => {
+        if (visible && !document.hidden && playing) {
+          playing = false;
+          toggle.textContent = 'Play animation';
+        }
+      });
+    } else video.pause();
+  }
+  toggle.addEventListener('click', () => { playing = !playing; updateTeaser(); });
+  reducedMotion.addEventListener('change', () => { playing = !reducedMotion.matches; updateTeaser(); });
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    updateTeaser();
+  }, {threshold: .1}).observe(video);
+  document.addEventListener('visibilitychange', updateTeaser);
+  video.addEventListener('error', () => { toggle.hidden = true; });
+  updateTeaser();
+
   const button = document.getElementById('copy-citation');
   const code = document.getElementById('bibtex');
   const status = document.getElementById('copy-status');

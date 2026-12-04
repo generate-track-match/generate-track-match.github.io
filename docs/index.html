@@ -15,8 +15,8 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204">
-  <script defer src="project.js"></script>
+  <link rel="stylesheet" href="project.css?v=20261204-teaser">
+  <script defer src="project.js?v=20261204-teaser"></script>
   <script defer src="data.js"></script>
   <script defer src="app.js?v=20261204"></script>
   <script defer src="qualitative-data.js"></script>
@@ -52,7 +52,10 @@
         <a class="resource-link" href="https://github.com/royvelich/gtm" target="_blank" rel="noopener">GitHub</a>
         <a class="resource-link" href="#citation">BibTeX</a>
       </div>
-      <figure class="teaser"><a href="assets/teaser.webp" target="_blank" rel="noopener" aria-label="Open the paper teaser at full size"><img src="assets/teaser.webp" width="2800" height="1012" alt="The main-paper teaser: nine shape pairs, intermediate generated shapes, and colored correspondence trajectories."></a></figure>
+      <figure class="teaser">
+        <video id="teaser-video" width="2160" height="780" muted loop playsinline preload="none" poster="assets/teaser.webp" data-src="assets/teaser-loop.mp4" aria-label="Nine shape pairs with intermediate shapes fading in and colored tracking curves drawing from source to target."><img src="assets/teaser.webp" alt="Nine shape pairs with generated transitions and colored correspondence trajectories."></video>
+        <button id="teaser-toggle" class="quiet-button" type="button" aria-controls="teaser-video" hidden>Pause animation</button>
+      </figure>
     </section>
     <section class="abstract section" id="abstract" aria-labelledby="abstract-title">
       <div class="abstract-heading"><h2 id="abstract-title">Overview</h2></div>
