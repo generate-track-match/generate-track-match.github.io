@@ -55,7 +55,10 @@ h1 span { color: var(--accent); }
 .example-heading h4 { margin: 0; font-size: 19px; font-weight: 500; }
 .example-navigation { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .example-navigation > span { font-size: 14px; color: var(--muted); }
-.correspondence-example { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); }
+.example-viewport { overflow: hidden; }
+.correspondence-example { position: relative; }
+.example-slide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); }
+.example-slide-outgoing { position: absolute; inset: 0; }
 .example-panel { margin: 0; min-width: 0; }
 .example-panel figcaption { text-align: center; margin: 0 0 12px; font-size: 15px; color: var(--muted); }
 .example-media { display: block; position: relative; aspect-ratio: 1; background: white; }

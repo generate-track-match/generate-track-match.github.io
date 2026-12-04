@@ -10,6 +10,9 @@
   let video;
   let visible = false;
   let manuallyPaused = false;
+  let transitioning = false;
+  let upcomingImages = [];
+  let preloadedPair;
   const observer = new IntersectionObserver(entries => {
     const entry = entries.find(entry => entry.target === video);
     if (!entry) return;
@@ -18,16 +21,36 @@
   }, {threshold: .2});
 
   function updatePlayback() {
-    if (!video) return;
+    if (!video || transitioning) return;
     if (visible && !document.hidden) {
       if (!video.getAttribute('src')) video.src = video.dataset.src;
       if (!manuallyPaused) {
         if (video.ended) {
-          index = (index + 1) % pairs.length;
-          render(true);
+          move(1, true);
         } else video.play().catch(() => {});
       }
     } else video.pause();
+  }
+  function updateButtons() {
+    previous.disabled = transitioning || index === 0;
+    next.disabled = transitioning || index === pairs.length - 1;
+  }
+  function move(direction, wrap = false) {
+    if (transitioning) return;
+    const target = wrap ? (index + direction + pairs.length) % pairs.length : index + direction;
+    if (target < 0 || target >= pairs.length) return;
+    index = target;
+    render(true, direction);
+  }
+  function preloadNextPair() {
+    const pair = pairs[(index + 1) % pairs.length];
+    if (preloadedPair === pair.id) return;
+    preloadedPair = pair.id;
+    upcomingImages = [pair.sourceImage, pair.singlePoster, pair.targetImage].map(src => {
+      const image = new Image();
+      image.src = src;
+      return image;
+    });
   }
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -53,14 +76,14 @@
     figure.append(label, link);
     return figure;
   }
-  function render(updateURL = false) {
-    if (video) {
-      observer.unobserve(video);
-      const old = video;
+  function render(updateURL = false, direction = 0) {
+    const oldSlide = host.firstElementChild;
+    const oldVideo = video;
+    transitioning = Boolean(direction && oldSlide);
+    if (oldVideo) {
+      observer.unobserve(oldVideo);
       video = null;
-      old.pause();
-      old.removeAttribute('src');
-      old.load();
+      oldVideo.pause();
     }
     visible = false;
     manuallyPaused = false;
@@ -86,7 +109,12 @@
     current.addEventListener('pause', () => {
       if (current === video && visible && !document.hidden && !current.ended) manuallyPaused = true;
     });
-    current.addEventListener('play', () => { if (current === video) manuallyPaused = false; });
+    current.addEventListener('play', () => {
+      if (current === video) {
+        manuallyPaused = false;
+        preloadNextPair();
+      }
+    });
     current.addEventListener('ended', () => { if (current === video) updatePlayback(); });
     current.addEventListener('error', () => {
       if (current === video && !media.querySelector('.example-error')) {
@@ -99,20 +127,50 @@
     });
     media.append(current);
     center.append(node('figcaption', '', 'Video + tracking'), media);
-    host.replaceChildren(coloredShape(pair, 'source'), center, coloredShape(pair, 'target'));
-    previous.disabled = index === 0;
-    next.disabled = index === pairs.length - 1;
+    const slide = node('div', 'example-slide');
+    slide.append(coloredShape(pair, 'source'), center, coloredShape(pair, 'target'));
+    updateButtons();
     position.textContent = `${index + 1} / ${pairs.length}`;
     document.getElementById('objaverse-announcement').textContent = `${pair.name}. Pair ${index + 1} of ${pairs.length}.`;
-    observer.observe(current);
+    const finish = () => {
+      if (oldSlide) oldSlide.remove();
+      if (oldVideo) {
+        oldVideo.removeAttribute('src');
+        oldVideo.load();
+      }
+      transitioning = false;
+      updateButtons();
+      observer.observe(current);
+    };
+    if (transitioning) {
+      oldSlide.classList.add('example-slide-outgoing');
+      oldSlide.inert = true;
+      oldSlide.setAttribute('aria-hidden', 'true');
+      host.append(slide);
+      const timing = {duration: 260, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both'};
+      const outgoing = oldSlide.animate([
+        {transform: 'translateX(0)'}, {transform: `translateX(${-direction * 100}%)`}
+      ], timing);
+      const incoming = slide.animate([
+        {transform: `translateX(${direction * 100}%)`}, {transform: 'translateX(0)'}
+      ], timing);
+      Promise.allSettled([outgoing.finished, incoming.finished]).then(() => {
+        finish();
+        outgoing.cancel();
+        incoming.cancel();
+      });
+    } else {
+      host.replaceChildren(slide);
+      finish();
+    }
     if (updateURL) {
       const url = new URL(location.href);
       url.searchParams.set('objaversePair', pair.id);
       history.replaceState(null, '', url);
     }
   }
-  previous.addEventListener('click', () => { if (index > 0) { index--; render(true); } });
-  next.addEventListener('click', () => { if (index < pairs.length - 1) { index++; render(true); } });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
   document.addEventListener('visibilitychange', updatePlayback);
   render();
 })();
