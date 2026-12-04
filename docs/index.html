@@ -15,12 +15,11 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204-pair-slide">
+  <link rel="stylesheet" href="project.css?v=20261204-all-benchmarks">
   <script defer src="project.js?v=20261204-autoplay"></script>
   <script defer src="method-animation.js?v=20261204"></script>
-  <script defer src="data.js?v=20261204-objaverse45-shuffled"></script>
-  <script defer src="app.js?v=20261204-objaverse-examples"></script>
-  <script defer src="objaverse-examples.js?v=20261204-first-frame-posters"></script>
+  <script defer src="data.js?v=20261204-all-benchmarks"></script>
+  <script defer src="objaverse-examples.js?v=20261204-all-benchmarks"></script>
   <script defer src="qualitative-data.js"></script>
   <script defer src="qualitative.js?v=20261204"></script>
   <script defer src="failures.js"></script>
@@ -69,23 +68,61 @@
     </section>
     <section class="results section" id="results" aria-labelledby="results-title">
       <div class="section-heading"><div><h2 id="results-title">Video Generation and Tracking Examples across Benchmarks</h2></div></div>
-      <section class="objaverse-examples" id="objaverse-examples" aria-labelledby="objaverse-title">
+      <section class="objaverse-examples benchmark-examples" id="objaverse-examples" data-benchmark-group="objaverse-surface" aria-labelledby="objaverse-title">
         <h3 id="objaverse-title">Objaverse-AniMatch</h3>
         <p class="benchmark-description">We introduce Objaverse-AniMatch, a benchmark of 325 pairs of poses from animated 3D assets. It evaluates 3D shape correspondence across challenging geometries and topologies, going beyond the human and quadruped shapes that dominate common benchmarks. Examples include complex structures, multiple objects, and disconnected components.</p>
-        <div class="example-heading"><h4 id="objaverse-pair-name"></h4><div class="example-navigation"><span id="objaverse-position"></span><div class="pager"><button id="objaverse-previous" type="button" aria-label="Previous Objaverse-AniMatch pair">Previous</button><button id="objaverse-next" type="button" aria-label="Next Objaverse-AniMatch pair">Next</button></div></div></div>
+        <div class="example-heading"><h4 class="example-pair-name" id="objaverse-pair-name"></h4><div class="example-navigation"><span class="example-position" id="objaverse-position"></span><div class="pager"><button data-direction="previous" id="objaverse-previous" type="button" aria-label="Previous Objaverse-AniMatch pair">Previous</button><button data-direction="next" id="objaverse-next" type="button" aria-label="Next Objaverse-AniMatch pair">Next</button></div></div></div>
         <div class="example-viewport"><div class="correspondence-example" id="objaverse-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
-        <p id="objaverse-announcement" class="sr-only" aria-live="polite"></p>
+        <p id="objaverse-announcement" class="example-announcement sr-only" aria-live="polite"></p>
       </section>
-      <section class="other-video-benchmarks" aria-labelledby="other-videos-title">
-      <h3 id="other-videos-title">Other benchmarks</h3>
-      <div id="benchmarks" class="benchmark-buttons" role="group" aria-label="Choose a benchmark"></div>
-      <div class="gallery-toolbar">
-        <div class="selection"><h3 id="benchmark-title"></h3><p id="pair-count">6 shape pairs</p></div>
-        <div class="toolbar-controls"><div class="segmented" role="group" aria-label="Video view"><button type="button" data-view="single" aria-pressed="false">Single-view</button><button type="button" data-view="multi" aria-pressed="true">Multi-view</button></div><button class="quiet-button" id="play-toggle" type="button">Pause videos</button></div>
-      </div>
-      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Videos for the selected benchmark"></div>
-      <div class="gallery-footer"><p id="position" aria-live="polite">Showing 1–3 of 6</p><div class="pager"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
-      <p id="announcement" class="sr-only" aria-live="polite"></p>
+      <section class="benchmark-examples" id="shrec07-examples" data-benchmark-group="shrec07-surface" aria-labelledby="shrec07-examples-title">
+        <h3 id="shrec07-examples-title">SHREC07</h3>
+        <p class="benchmark-description">SHREC07 includes varied shape categories, with examples spanning animals, humans, and man-made objects.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous SHREC07 pair">Previous</button><button data-direction="next" type="button" aria-label="Next SHREC07 pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="dt4d-inter-examples" data-benchmark-group="dt4d_r_inter-surface" aria-labelledby="dt4d-inter-examples-title">
+        <h3 id="dt4d-inter-examples-title">DT4D inter-class</h3>
+        <p class="benchmark-description">DT4D inter-class tests correspondence between different animated characters with changes in both pose and body proportions.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous DT4D inter-class pair">Previous</button><button data-direction="next" type="button" aria-label="Next DT4D inter-class pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="topkids-examples" data-benchmark-group="topkids-surface" aria-labelledby="topkids-examples-title">
+        <h3 id="topkids-examples-title">TOPKIDS</h3>
+        <p class="benchmark-description">TOPKIDS tests correspondence under topological noise, where extra connections between body parts make matching more difficult.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous TOPKIDS pair">Previous</button><button data-direction="next" type="button" aria-label="Next TOPKIDS pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="scape-examples" data-benchmark-group="scape_r-surface" aria-labelledby="scape-examples-title">
+        <h3 id="scape-examples-title">SCAPE</h3>
+        <p class="benchmark-description">SCAPE tests correspondence between human shapes in different poses.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous SCAPE pair">Previous</button><button data-direction="next" type="button" aria-label="Next SCAPE pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="smal-examples" data-benchmark-group="smal_r-surface" aria-labelledby="smal-examples-title">
+        <h3 id="smal-examples-title">SMAL</h3>
+        <p class="benchmark-description">SMAL tests correspondence between quadrupeds with different poses and body proportions.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous SMAL pair">Previous</button><button data-direction="next" type="button" aria-label="Next SMAL pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="scape-pointcloud-examples" data-benchmark-group="scape_r-pointcloud" aria-labelledby="scape-pointcloud-examples-title">
+        <h3 id="scape-pointcloud-examples-title">SCAPE point clouds</h3>
+        <p class="benchmark-description">These SCAPE examples use point clouds to test correspondence between human poses without mesh connectivity.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous SCAPE point clouds pair">Previous</button><button data-direction="next" type="button" aria-label="Next SCAPE point clouds pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
+      </section>
+      <section class="benchmark-examples" id="multishape-examples" data-benchmark-group="multishape-surface" aria-labelledby="multishape-examples-title">
+        <h3 id="multishape-examples-title">Multi-shape interactions</h3>
+        <p class="benchmark-description">These examples match an individual object to its counterpart in a multi-object interaction, including shapes with fused geometry.</p>
+        <div class="example-heading"><h4 class="example-pair-name"></h4><div class="example-navigation"><span class="example-position"></span><div class="pager"><button data-direction="previous" type="button" aria-label="Previous Multi-shape interactions pair">Previous</button><button data-direction="next" type="button" aria-label="Next Multi-shape interactions pair">Next</button></div></div></div>
+        <div class="example-viewport"><div class="correspondence-example" role="group" aria-label="Colored source, tracking video, and colored target"></div></div>
+        <p class="example-announcement sr-only" aria-live="polite"></p>
       </section>
     </section>
     <section class="qualitative section" id="qualitative" aria-labelledby="qualitative-title">
