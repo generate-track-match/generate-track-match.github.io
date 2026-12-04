@@ -80,15 +80,6 @@ window.GTM_DATA = {
           "targetImage": "assets/video-correspondences/C1261/target-soft-shadow.svg"
         },
         {
-          "id": "C716",
-          "name": "Week 2 Tree Character",
-          "shortId": "C716",
-          "single": "assets/videos/C716/single.mp4",
-          "singlePoster": "assets/videos/C716/single.webp",
-          "sourceImage": "assets/video-correspondences/C716/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C716/target-soft-shadow.svg"
-        },
-        {
           "id": "C1384",
           "name": "Animated ReptiSect - El Chuna - Mixture",
           "shortId": "C1384",
@@ -96,24 +87,6 @@ window.GTM_DATA = {
           "singlePoster": "assets/videos/C1384/single.webp",
           "sourceImage": "assets/video-correspondences/C1384/source-soft-shadow.svg",
           "targetImage": "assets/video-correspondences/C1384/target-soft-shadow.svg"
-        },
-        {
-          "id": "C1309",
-          "name": "Clawson The Big Boy",
-          "shortId": "C1309",
-          "single": "assets/videos/C1309/single.mp4",
-          "singlePoster": "assets/videos/C1309/single.webp",
-          "sourceImage": "assets/video-correspondences/C1309/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C1309/target-soft-shadow.svg"
-        },
-        {
-          "id": "C964",
-          "name": "Stylized Falcon",
-          "shortId": "C964",
-          "single": "assets/videos/C964/single.mp4",
-          "singlePoster": "assets/videos/C964/single.webp",
-          "sourceImage": "assets/video-correspondences/C964/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C964/target-soft-shadow.svg"
         },
         {
           "id": "C472",
@@ -188,24 +161,6 @@ window.GTM_DATA = {
           "targetImage": "assets/video-correspondences/C1804/target-soft-shadow.svg"
         },
         {
-          "id": "C1412",
-          "name": "Rhino Dali style",
-          "shortId": "C1412",
-          "single": "assets/videos/C1412/single.mp4",
-          "singlePoster": "assets/videos/C1412/single.webp",
-          "sourceImage": "assets/video-correspondences/C1412/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C1412/target-soft-shadow.svg"
-        },
-        {
-          "id": "C867",
-          "name": "Animated Hovering Flying Hummingbird Loop",
-          "shortId": "C867",
-          "single": "assets/videos/C867/single.mp4",
-          "singlePoster": "assets/videos/C867/single.webp",
-          "sourceImage": "assets/video-correspondences/C867/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C867/target-soft-shadow.svg"
-        },
-        {
           "id": "C997",
           "name": "Scissor Lift",
           "shortId": "C997",
@@ -231,15 +186,6 @@ window.GTM_DATA = {
           "singlePoster": "assets/videos/C369/single.webp",
           "sourceImage": "assets/video-correspondences/C369/source-soft-shadow.svg",
           "targetImage": "assets/video-correspondences/C369/target-soft-shadow.svg"
-        },
-        {
-          "id": "C137",
-          "name": "tuna_fish",
-          "shortId": "C137",
-          "single": "assets/videos/C137/single.mp4",
-          "singlePoster": "assets/videos/C137/single.webp",
-          "sourceImage": "assets/video-correspondences/C137/source-soft-shadow.svg",
-          "targetImage": "assets/video-correspondences/C137/target-soft-shadow.svg"
         },
         {
           "id": "C538",
@@ -339,6 +285,141 @@ window.GTM_DATA = {
           "singlePoster": "assets/videos/C1759/single.webp",
           "sourceImage": "assets/video-correspondences/C1759/source-soft-shadow.svg",
           "targetImage": "assets/video-correspondences/C1759/target-soft-shadow.svg"
+        },
+        {
+          "id": "C339",
+          "name": "Vampire Squid",
+          "shortId": "C339",
+          "single": "assets/videos/C339/single.mp4",
+          "singlePoster": "assets/videos/C339/single.webp",
+          "sourceImage": "assets/video-correspondences/C339/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C339/target-soft-shadow.svg"
+        },
+        {
+          "id": "C900",
+          "name": "Monster Plant",
+          "shortId": "C900",
+          "single": "assets/videos/C900/single.mp4",
+          "singlePoster": "assets/videos/C900/single.webp",
+          "sourceImage": "assets/video-correspondences/C900/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C900/target-soft-shadow.svg"
+        },
+        {
+          "id": "C293",
+          "name": "Le twist de Radar le Robot !",
+          "shortId": "C293",
+          "single": "assets/videos/C293/single.mp4",
+          "singlePoster": "assets/videos/C293/single.webp",
+          "sourceImage": "assets/video-correspondences/C293/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C293/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1883",
+          "name": "Monster leader game role model",
+          "shortId": "C1883",
+          "single": "assets/videos/C1883/single.mp4",
+          "singlePoster": "assets/videos/C1883/single.webp",
+          "sourceImage": "assets/video-correspondences/C1883/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1883/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1289",
+          "name": "Hand with ball",
+          "shortId": "C1289",
+          "single": "assets/videos/C1289/single.mp4",
+          "singlePoster": "assets/videos/C1289/single.webp",
+          "sourceImage": "assets/video-correspondences/C1289/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1289/target-soft-shadow.svg"
+        },
+        {
+          "id": "C550",
+          "name": "flower-walk",
+          "shortId": "C550",
+          "single": "assets/videos/C550/single.mp4",
+          "singlePoster": "assets/videos/C550/single.webp",
+          "sourceImage": "assets/video-correspondences/C550/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C550/target-soft-shadow.svg"
+        },
+        {
+          "id": "C075",
+          "name": "Xenorf The Dragon",
+          "shortId": "C075",
+          "single": "assets/videos/C075/single.mp4",
+          "singlePoster": "assets/videos/C075/single.webp",
+          "sourceImage": "assets/video-correspondences/C075/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C075/target-soft-shadow.svg"
+        },
+        {
+          "id": "C197",
+          "name": "Robot Rig Walk Test",
+          "shortId": "C197",
+          "single": "assets/videos/C197/single.mp4",
+          "singlePoster": "assets/videos/C197/single.webp",
+          "sourceImage": "assets/video-correspondences/C197/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C197/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1734",
+          "name": "Killa Kan",
+          "shortId": "C1734",
+          "single": "assets/videos/C1734/single.mp4",
+          "singlePoster": "assets/videos/C1734/single.webp",
+          "sourceImage": "assets/video-correspondences/C1734/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1734/target-soft-shadow.svg"
+        },
+        {
+          "id": "C651",
+          "name": "East Spy Skeleton",
+          "shortId": "C651",
+          "single": "assets/videos/C651/single.mp4",
+          "singlePoster": "assets/videos/C651/single.webp",
+          "sourceImage": "assets/video-correspondences/C651/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C651/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1389",
+          "name": "Grimlock",
+          "shortId": "C1389",
+          "single": "assets/videos/C1389/single.mp4",
+          "singlePoster": "assets/videos/C1389/single.webp",
+          "sourceImage": "assets/video-correspondences/C1389/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1389/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1747",
+          "name": "Mark 23  Animated ( Free)",
+          "shortId": "C1747",
+          "single": "assets/videos/C1747/single.mp4",
+          "singlePoster": "assets/videos/C1747/single.webp",
+          "sourceImage": "assets/video-correspondences/C1747/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1747/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1252",
+          "name": "Through the Grapevine",
+          "shortId": "C1252",
+          "single": "assets/videos/C1252/single.mp4",
+          "singlePoster": "assets/videos/C1252/single.webp",
+          "sourceImage": "assets/video-correspondences/C1252/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1252/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1304",
+          "name": "Bantboo",
+          "shortId": "C1304",
+          "single": "assets/videos/C1304/single.mp4",
+          "singlePoster": "assets/videos/C1304/single.webp",
+          "sourceImage": "assets/video-correspondences/C1304/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1304/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1601",
+          "name": "Undertale - Greater Dog",
+          "shortId": "C1601",
+          "single": "assets/videos/C1601/single.mp4",
+          "singlePoster": "assets/videos/C1601/single.webp",
+          "sourceImage": "assets/video-correspondences/C1601/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/C1601/target-soft-shadow.svg"
         }
       ]
     },
