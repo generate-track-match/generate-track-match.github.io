@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204-spacing">
+  <link rel="stylesheet" href="project.css?v=20261204-tldr-above">
   <script defer src="project.js?v=20261204-autoplay"></script>
   <script defer src="data.js"></script>
   <script defer src="app.js?v=20261204"></script>
@@ -52,14 +52,14 @@
         <a class="resource-link" href="https://github.com/royvelich/gtm" target="_blank" rel="noopener">GitHub</a>
         <a class="resource-link" href="#citation">BibTeX</a>
       </div>
+      <section class="tldr" id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">TL;DR</h2>
+        <p>GTM matches 3D shapes by generating a video between them and tracking points through it, without correspondence-specific training.</p>
+      </section>
       <figure class="teaser">
         <video id="teaser-video" width="2448" height="988" autoplay muted loop playsinline preload="none" poster="assets/teaser-poster.webp?v=20261204-spacing" data-src="assets/teaser-loop.mp4?v=20261204-spacing" aria-label="Nine grayscale shape pairs with transitions and tracking curves revealed from left to right, followed by a fade into colored source and target correspondences."><img src="assets/teaser-poster.webp?v=20261204-spacing" alt="Nine grayscale source and target shape pairs."></video>
         <button id="teaser-toggle" class="quiet-button" type="button" aria-controls="teaser-video" hidden>Pause animation</button>
       </figure>
-    </section>
-    <section class="tldr section" id="abstract" aria-labelledby="abstract-title">
-      <h2 id="abstract-title">TL;DR</h2>
-      <p>GTM matches 3D shapes by generating a video between them and tracking points through it, without correspondence-specific training.</p>
     </section>
     <section class="overview section" id="overview" aria-labelledby="overview-title">
       <div class="section-heading"><h2 id="overview-title">Method</h2></div>

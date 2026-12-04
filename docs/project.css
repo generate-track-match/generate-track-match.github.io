@@ -24,13 +24,13 @@ h1 span { color: var(--accent); }
 .resource-link.primary { background: var(--accent); border-color: var(--accent); color: white; }
 .resource-link:hover { background: var(--soft); border-color: var(--accent); }
 .resource-link.primary:hover { background: #10585d; }
-.teaser { margin: 44px auto 0; }
+.teaser { margin: 20px auto 0; }
 .teaser video { display: block; width: 100%; height: auto; }
 #teaser-toggle { display: block; margin: 5px 0 0 auto; }
 #teaser-toggle[hidden] { display: none; }
 .teaser figcaption { max-width: 680px; margin: 23px auto 0; font-size: 18px; line-height: 1.5; font-weight: 500; }
 .section { margin-top: 64px; padding-top: 50px; }
-.tldr { display: flex; align-items: baseline; gap: 24px; margin-top: 24px; padding: 28px 0; }
+.tldr { display: flex; align-items: baseline; gap: 24px; width: 100%; margin-top: 36px; text-align: left; }
 .tldr h2 { flex-shrink: 0; font-size: 20px; }
 .tldr p { margin: 0; font-size: 18px; line-height: 1.65; }
 .abstract { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 2fr); gap: 65px; align-items: start; }
@@ -78,10 +78,10 @@ footer a { text-underline-offset: 4px; }
   .author-notes { font-size: 12px; gap: 5px 15px; }
   .paper-links { gap: 8px; }
   .resource-link { padding: 9px 15px; font-size: 14px; }
-  .teaser { margin-top: 33px; }
+  .teaser { margin-top: 20px; }
   .teaser figcaption { font-size: 16px; margin-top: 19px; }
   .section { margin-top: 40px; padding-top: 34px; }
-  .tldr { flex-direction: column; gap: 10px; margin-top: 20px; padding: 24px 0; }
+  .tldr { flex-direction: column; gap: 10px; margin-top: 28px; }
   .tldr p { font-size: 16px; }
   .abstract-heading h2 { font-size: 28px; }
   .abstract-copy p { font-size: 16px; line-height: 1.7; }
