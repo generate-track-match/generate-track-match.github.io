@@ -15,8 +15,9 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204-tldr-centered">
+  <link rel="stylesheet" href="project.css?v=20261204-method-animation">
   <script defer src="project.js?v=20261204-autoplay"></script>
+  <script defer src="method-animation.js?v=20261204"></script>
   <script defer src="data.js"></script>
   <script defer src="app.js?v=20261204"></script>
   <script defer src="qualitative-data.js"></script>
@@ -63,7 +64,8 @@
     </section>
     <section class="overview section" id="overview" aria-labelledby="overview-title">
       <div class="section-heading"><h2 id="overview-title">Method</h2></div>
-      <a href="assets/overview.webp" target="_blank" rel="noopener" aria-label="Open the method overview at full size"><img src="assets/overview.webp" width="3200" height="984" loading="lazy" alt="The paper's method overview, illustrating shape rendering, video generation, tracking, and correspondence recovery."></a>
+      <div id="method-animation" data-src="assets/overview-animated.svg?v=20261204"><a href="assets/overview.webp" target="_blank" rel="noopener" aria-label="Open the method overview at full size"><img src="assets/overview.webp" width="3200" height="984" loading="lazy" alt="The paper's method overview, illustrating shape rendering, video generation, tracking, and correspondence recovery."></a></div>
+      <button id="method-toggle" class="quiet-button" type="button" aria-controls="method-animation" hidden>Pause animation</button>
     </section>
     <section class="results section" id="results" aria-labelledby="results-title">
       <div class="section-heading"><div><h2 id="results-title">Videos</h2></div></div>
