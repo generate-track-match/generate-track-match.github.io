@@ -17,6 +17,18 @@
   let elapsed = 0;
   let lastTick = performance.now();
   let preloaded = [];
+  // References used for these methods in the paper bibliography.
+  const references = {
+    'ULRSSM': ['Cao et al., 2023', 'Unsupervised Learning of Robust Spectral Shape Matching', 'https://arxiv.org/abs/2304.14419'],
+    'SSLMSM': ['Cao and Bernard, 2023', 'Self-Supervised Learning for Multimodal Non-Rigid 3D Shape Matching', 'https://arxiv.org/abs/2303.10971'],
+    'Diff3F': ['Dutt et al., 2024', 'Diffusion 3D Features (Diff3F): Decorating Untextured Shapes with Distilled Semantic Features', 'https://arxiv.org/abs/2311.17024'],
+    'NSR': ['Du et al., 2025', 'Hierarchical Neural Semantic Representation for 3D Semantic Correspondence', 'https://doi.org/10.1145/3757377.3763921'],
+    'DiffuMatch': ['Pierson et al., 2025', 'DiffuMatch: Category-Agnostic Spectral Diffusion Priors for Robust Non-rigid Shape Matching', 'https://arxiv.org/abs/2507.23715'],
+    'SGMatch': ['Ye et al., 2026', 'SGMatch: Semantic-Guided Non-Rigid Shape Matching with Flow Regularization', 'https://arxiv.org/abs/2603.12937'],
+    'GAMMA': ['Liu et al., 2026', 'Geometry-Grounded Articulation and Test-Time Adaptation for Zero-Shot, Scalable Shape Matching in the Wild', 'https://arxiv.org/abs/2606.29167'],
+    'Ours + Spec.-ICP': ['Ovsjanikov et al., 2012', 'Functional Maps: A Flexible Representation of Maps Between Shapes', 'https://doi.org/10.1145/2185520.2185526'],
+    'Ours + ZoomOut': ['Melzi et al., 2019', 'ZoomOut: Spectral Upsampling for Efficient Shape Correspondence', 'https://arxiv.org/abs/1904.07865']
+  };
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -49,10 +61,23 @@
     const images = [];
     group.columns.forEach((label, column) => {
       const figure = node('figure', 'comparison-panel');
-      const caption = node('figcaption', '', label);
-      const link = node('a');
-      link.href = pair.images[column]; link.target = '_blank'; link.rel = 'noopener';
-      link.setAttribute('aria-label', `Open ${pair.name}: ${label}`);
+      const caption = node('figcaption');
+      caption.append(node('span', 'comparison-method', label));
+      if (references[label]) {
+        const [authors, title, url] = references[label];
+        const citation = node('a', 'comparison-reference', authors);
+        citation.href = url; citation.target = '_blank'; citation.rel = 'noopener';
+        citation.title = title;
+        citation.setAttribute('aria-label', `${authors}. ${title}. Open paper`);
+        caption.append(citation);
+      }
+      const link = node('button', 'comparison-enlarge');
+      link.type = 'button';
+      link.setAttribute('aria-label', `Enlarge ${pair.name}: ${label}`);
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', () => {
+        if (!transitioning) window.GTM_COMPARISON_VIEWER.open(pair, group.columns, column);
+      });
       const image = node('img'); image.src = pair.images[column];
       image.alt = `${pair.name}: ${label}`; image.width = image.height = 800;
       image.decoding = 'async';
@@ -112,7 +137,7 @@
   setInterval(() => {
     const now = performance.now();
     const delta = Math.min(now - lastTick, 250); lastTick = now;
-    if (!visible || document.hidden || paused || transitioning) return;
+    if (!visible || document.hidden || paused || transitioning || window.GTM_COMPARISON_VIEWER.isOpen()) return;
     elapsed = Math.min(duration, elapsed + delta);
     controls();
     if (elapsed >= duration) move(1);
