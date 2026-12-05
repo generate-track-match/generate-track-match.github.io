@@ -462,7 +462,7 @@ window.GTM_QUALITATIVE = {
     {
       "id": "dt4d_r_inter-surface",
       "label": "DT4D inter-class",
-      "count": 10,
+      "count": 13,
       "columns": [
         "Target",
         "Ours",
@@ -474,133 +474,172 @@ window.GTM_QUALITATIVE = {
       ],
       "pairs": [
         {
-          "id": "surface_dt4d_inter_01",
-          "name": "mannequin/Running048 to crypto/Standing2HMagicAttack01058",
+          "id": "surface_dt4d_r_inter_c990_p00",
+          "name": "crypto/Standing2HMagicAttack01034 → prisoner/Strafing024",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c990_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_03",
-          "name": "mannequin/StandingCoverTurn015 to crypto/StandingReactLargeFromLeft001",
+          "id": "surface_dt4d_r_inter_c817_p00",
+          "name": "crypto/StandingReactLargeFromLeft010 → ninja/BrooklynUprock140",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c817_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_06",
-          "name": "crypto/StandingReactLargeFromLeft016 to prisoner/Falling257",
+          "id": "surface_dt4d_r_inter_c969_p00",
+          "name": "crypto/StandingReactLargeFromLeft021 → prisoner/Falling313",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c969_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_09",
-          "name": "crypto/Standing2HMagicAttack01081 to prisoner/Falling257",
+          "id": "surface_dt4d_r_inter_c659_p00",
+          "name": "crypto/StandingReactLargeFromLeft021 → drake/InvertedDoubleKickToKipUp211",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c659_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_04",
-          "name": "crypto/Standing2HMagicAttack01058 to zlorp/DancingRunningMan305",
+          "id": "surface_dt4d_r_inter_c1063_p00",
+          "name": "crypto/Standing2HMagicAttack01058 → skeletonzombie/GoalkeeperScoop061",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1063_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_07",
-          "name": "crypto/StandingReactLargeFromLeft021 to zlorp/DancingRunningMan259",
+          "id": "surface_dt4d_r_inter_c1104_p00",
+          "name": "crypto/Standing2HMagicAttack01081 → zlorp/DancingRunningMan259",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1104_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_02",
-          "name": "crypto/Standing2HMagicAttack01034 to drake/InvertedDoubleKickToKipUp189",
+          "id": "surface_dt4d_r_inter_c1174_p00",
+          "name": "crypto/Standing2HMagicAttack01081 → zlorp/DancingRunningMan305",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c1174_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_10",
-          "name": "crypto/StandingReactLargeFromLeft005 to drake/InvertedDoubleKickToKipUp194",
+          "id": "surface_dt4d_r_inter_c308_p00",
+          "name": "drake/InvertedDoubleKickToKipUp244 → crypto/StandingReactLargeFromLeft001",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c308_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_40",
-          "name": "drake/InvertedDoubleKickToKipUp194 to crypto/StandingReactLargeFromLeft001",
+          "id": "surface_dt4d_r_inter_c948_p00",
+          "name": "crypto/StandingReactLargeFromLeft016 → prisoner/Falling257",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c948_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_dt4d_inter_45",
-          "name": "drake/InvertedDoubleKickToKipUp183 to crypto/StandingReactLargeFromLeft001",
+          "id": "surface_dt4d_r_inter_c317_p00",
+          "name": "mannequin/StandingCoverTurn007 → crypto/StandingReactLargeFromLeft001",
           "images": [
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/target.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/ours.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/ulrssm.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/diff3f.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/diffumatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/sgmatch.webp",
-            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/gamma.webp"
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c317_p00/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_r_inter_c575_p00",
+          "name": "prisoner/Falling271 → crypto/StandingReactLargeFromLeft021",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c575_p00/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_r_inter_c306_p00",
+          "name": "drake/InvertedDoubleKickToKipUp216 → crypto/StandingReactLargeFromLeft001",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c306_p00/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_r_inter_c625_p00",
+          "name": "crypto/StandingReactLargeFromLeft001 → drake/InvertedDoubleKickToKipUp194",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_r_inter_c625_p00/gamma.webp"
           ]
         }
       ]
