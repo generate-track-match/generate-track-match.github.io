@@ -1315,6 +1315,24 @@ window.GTM_DATA = {
           "singlePoster": "assets/failures/surface_shrec19_r_c031_p04/single-first-frame.webp",
           "sourceImage": "assets/failures/surface_shrec19_r_c031_p04/source-soft-shadow.svg",
           "targetImage": "assets/failures/surface_shrec19_r_c031_p04/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_scape_r_c049_p01",
+          "name": "SCAPE",
+          "shortId": "",
+          "single": "assets/failures/surface_scape_r_c049_p01/single.mp4",
+          "singlePoster": "assets/failures/surface_scape_r_c049_p01/single-first-frame.webp",
+          "sourceImage": "assets/failures/surface_scape_r_c049_p01/source-soft-shadow.svg",
+          "targetImage": "assets/failures/surface_scape_r_c049_p01/target-soft-shadow.svg"
+        },
+        {
+          "id": "C1155",
+          "name": "Objaverse-AniMatch (Hexapod Robot)",
+          "shortId": "",
+          "single": "assets/failures/C1155/single.mp4",
+          "singlePoster": "assets/failures/C1155/single-first-frame.webp",
+          "sourceImage": "assets/failures/C1155/source-soft-shadow.svg",
+          "targetImage": "assets/failures/C1155/target-soft-shadow.svg"
         }
       ],
       "videoLabel": "Generated video",
