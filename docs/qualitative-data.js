@@ -1,1 +1,1168 @@
-window.GTM_QUALITATIVE = {"groups": [{"id": "objaverse-surface", "label": "Objaverse–AniMatch", "pages": [{"image": "assets/qualitative-selected/objaverse-surface-01-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-01.webp", "width": 1800, "height": 2100, "fullSize": [4183, 4880], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C1568", "name": "Peaky The Frog", "rank": 21}, {"id": "C070", "name": "golem5", "rank": 11}, {"id": "C1184", "name": "Wooden Playground Horse", "rank": 9}, {"id": "C862", "name": "Amanita Mushroom Animated", "rank": 4}, {"id": "C1214", "name": "Rotuko's brother Alien", "rank": 26}]}, {"image": "assets/qualitative-selected/objaverse-surface-02-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-02.webp", "width": 1800, "height": 2085, "fullSize": [4183, 4846], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C230", "name": "T-rex-skeleton-rigged-and-animated", "rank": 50}, {"id": "C262", "name": "Neon christmas tree - Day 12", "rank": 1}, {"id": "C1261", "name": "Hand", "rank": 2}, {"id": "C1783", "name": "Birds", "rank": 3}, {"id": "C716", "name": "Week 2 Tree Character", "rank": 5}]}, {"image": "assets/qualitative-selected/objaverse-surface-03-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-03.webp", "width": 1800, "height": 2083, "fullSize": [4183, 4840], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C1384", "name": "Animated ReptiSect - El Chuna - Mixture", "rank": 6}, {"id": "C964", "name": "Stylized Falcon", "rank": 8}, {"id": "C472", "name": "Skeleton Enemy Animation", "rank": 10}, {"id": "C042", "name": "butterfly", "rank": 12}, {"id": "C224", "name": "Dodecagon Dissection", "rank": 13}]}, {"image": "assets/qualitative-selected/objaverse-surface-04-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-04.webp", "width": 1800, "height": 2088, "fullSize": [4179, 4848], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C788", "name": "Mythic Dragon Variant Rig", "rank": 14}, {"id": "C1900", "name": "Spider", "rank": 15}, {"id": "C1819", "name": "Monster Walk Animation", "rank": 16}, {"id": "C1001", "name": "Neon mushrooms - Day 1", "rank": 17}, {"id": "C1804", "name": "Void Walker", "rank": 18}]}, {"image": "assets/qualitative-selected/objaverse-surface-05-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-05.webp", "width": 1800, "height": 2109, "fullSize": [4183, 4902], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C1412", "name": "Rhino Dali style", "rank": 19}, {"id": "C867", "name": "Animated Hovering Flying Hummingbird Loop", "rank": 20}, {"id": "C997", "name": "Scissor Lift", "rank": 22}, {"id": "C976", "name": "Friendly Robot", "rank": 23}, {"id": "C369", "name": "a_squidboi_idle", "rank": 24}]}, {"image": "assets/qualitative-selected/objaverse-surface-06-preview.webp", "full": "assets/qualitative-selected/objaverse-surface-06.webp", "width": 1800, "height": 2056, "fullSize": [4183, 4777], "columns": ["Target", "Ours", "Diff3F", "NSR"], "pairs": [{"id": "C723", "name": "Warcraft Infernal Concept", "rank": 25}, {"id": "C137", "name": "tuna_fish", "rank": 27}, {"id": "C538", "name": "Run Petalcopter Ooblet", "rank": 28}, {"id": "C578", "name": "Insectoid Monster Rig", "rank": 29}, {"id": "C800", "name": "Lowpoly Robots", "rank": 30}]}], "count": 30}, {"id": "shrec07-surface", "label": "SHREC07", "pages": [{"image": "assets/qualitative-selected/shrec07-surface-selected-01-preview.webp", "full": "assets/qualitative-selected/shrec07-surface-selected-01.webp", "width": 1800, "height": 2085, "fullSize": [4183, 4846], "columns": ["Target", "Ours", "Ours + Spec.-ICP", "Ours + ZoomOut"], "pairs": [{"id": "shrec07_a10_c078_p04", "name": "Horse to giraffe"}, {"id": "shrec07_a10_c077_p01", "name": "Dog to pig"}, {"id": "shrec07_a10_c030_p01", "name": "Rectangular table to circular table"}, {"id": "shrec07_a10_c057_p03", "name": "Armadillo"}, {"id": "shrec07_a10_c021_p01", "name": "Chair to chair"}], "sourceReceipt": "output/reviewer_site_20261123/specific_pairs_20261124/qualitative/pages/supp_benchmarks20_page05_20261123.json"}], "count": 5}, {"id": "dt4d_r_inter-surface", "label": "DT4D inter-class · surface", "pages": [{"image": "assets/qualitative-selected/dt4d_r_inter-surface-selected-01-preview.webp", "full": "assets/qualitative-selected/dt4d_r_inter-surface-selected-01.webp", "width": 1800, "height": 2039, "fullSize": [5577, 6318], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_dt4d_inter_01", "name": "mannequin/Running048 to crypto/Standing2HMagicAttack01058"}, {"id": "surface_dt4d_inter_03", "name": "mannequin/StandingCoverTurn015 to crypto/StandingReactLargeFromLeft001"}, {"id": "surface_dt4d_inter_06", "name": "crypto/StandingReactLargeFromLeft016 to prisoner/Falling257"}, {"id": "surface_dt4d_inter_09", "name": "crypto/Standing2HMagicAttack01081 to prisoner/Falling257"}, {"id": "surface_dt4d_inter_04", "name": "crypto/Standing2HMagicAttack01058 to zlorp/DancingRunningMan305"}], "sourceReceipt": "output/reviewer_site_20261123/specific_pairs_20261124/qualitative/pages/supp_benchmarks20_page01_20261123.json"}, {"image": "assets/qualitative-selected/dt4d_r_inter-surface-selected-02-preview.webp", "full": "assets/qualitative-selected/dt4d_r_inter-surface-selected-02.webp", "width": 1800, "height": 2009, "fullSize": [5577, 6226], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_dt4d_inter_07", "name": "crypto/StandingReactLargeFromLeft021 to zlorp/DancingRunningMan259"}, {"id": "surface_dt4d_inter_02", "name": "crypto/Standing2HMagicAttack01034 to drake/InvertedDoubleKickToKipUp189"}, {"id": "surface_dt4d_inter_10", "name": "crypto/StandingReactLargeFromLeft005 to drake/InvertedDoubleKickToKipUp194"}, {"id": "surface_dt4d_inter_40", "name": "drake/InvertedDoubleKickToKipUp194 to crypto/StandingReactLargeFromLeft001"}, {"id": "surface_dt4d_inter_45", "name": "drake/InvertedDoubleKickToKipUp183 to crypto/StandingReactLargeFromLeft001"}], "sourceReceipt": "output/reviewer_site_20261123/specific_pairs_20261124/qualitative/pages/supp_benchmarks20_page02_20261123.json"}], "count": 10}, {"id": "topkids-surface", "label": "TOPKIDS · surface", "pages": [{"image": "assets/qualitative-selected/topkids-surface-01-preview.webp", "full": "assets/qualitative-selected/topkids-surface-01.webp", "width": 1800, "height": 2019, "fullSize": [5555, 6230], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_topkids_c001_p00_ensemble6", "name": "kid02 → kid00", "rank": 1}, {"id": "surface_topkids_c003_p05_ensemble6", "name": "kid23 → kid00", "rank": 2}, {"id": "surface_topkids_c001_p03_ensemble6", "name": "kid05 → kid00", "rank": 3}, {"id": "surface_topkids_c003_p00_ensemble6", "name": "kid18 → kid00", "rank": 4}, {"id": "surface_topkids_c003_p06_ensemble6", "name": "kid24 → kid00", "rank": 5}]}, {"image": "assets/qualitative-selected/topkids-surface-02-preview.webp", "full": "assets/qualitative-selected/topkids-surface-02.webp", "width": 1800, "height": 2017, "fullSize": [5561, 6231], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_topkids_c002_p00_ensemble6", "name": "kid10 → kid00", "rank": 6}, {"id": "surface_topkids_c001_p05_ensemble6", "name": "kid07 → kid00", "rank": 7}, {"id": "surface_topkids_c000_p00_ensemble6", "name": "kid01 → kid00", "rank": 8}, {"id": "surface_topkids_c001_p02_ensemble6", "name": "kid04 → kid00", "rank": 9}, {"id": "surface_topkids_c002_p06_ensemble6", "name": "kid16 → kid00", "rank": 10}]}], "count": 10}, {"id": "scape_r-surface", "label": "SCAPE · surface", "pages": [{"image": "assets/qualitative-selected/scape_r-surface-01-preview.webp", "full": "assets/qualitative-selected/scape_r-surface-01.webp", "width": 1800, "height": 2022, "fullSize": [5577, 6265], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_scape_r_c017_p04_ensemble6", "name": "mesh065 → mesh058", "rank": 1}, {"id": "surface_scape_r_c034_p01_ensemble6", "name": "mesh058 → mesh065", "rank": 2}, {"id": "surface_scape_r_c027_p05_ensemble6", "name": "mesh066 → mesh062", "rank": 3}, {"id": "surface_scape_r_c037_p01_ensemble6", "name": "mesh062 → mesh066", "rank": 4}, {"id": "surface_scape_r_c039_p06_ensemble6", "name": "mesh063 → mesh067", "rank": 5}]}, {"image": "assets/qualitative-selected/scape_r-surface-02-preview.webp", "full": "assets/qualitative-selected/scape_r-surface-02.webp", "width": 1800, "height": 2038, "fullSize": [5573, 6309], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_scape_r_c041_p03_ensemble6", "name": "mesh056 → mesh068", "rank": 6}, {"id": "surface_scape_r_c024_p07_ensemble6", "name": "mesh064 → mesh061", "rank": 7}, {"id": "surface_scape_r_c012_p07_ensemble6", "name": "mesh068 → mesh056", "rank": 8}, {"id": "surface_scape_r_c004_p04_ensemble6", "name": "mesh061 → mesh053", "rank": 9}, {"id": "surface_scape_r_c026_p05_ensemble6", "name": "mesh058 → mesh062", "rank": 10}]}], "count": 10}, {"id": "scape_r-pointcloud", "label": "SCAPE · point cloud", "pages": [{"image": "assets/qualitative-selected/scape_r-pointcloud-01-preview.webp", "full": "assets/qualitative-selected/scape_r-pointcloud-01.webp", "width": 1800, "height": 2109, "fullSize": [4183, 4902], "columns": ["Target", "Ours", "SSLMSM", "Diff3F"], "pairs": [{"id": "pointcloud_scape_r_c017_p04_ensemble6", "name": "mesh065 → mesh058", "rank": 1}, {"id": "pointcloud_scape_r_c034_p01_ensemble6", "name": "mesh058 → mesh065", "rank": 2}, {"id": "pointcloud_scape_r_c027_p05_ensemble6", "name": "mesh066 → mesh062", "rank": 3}, {"id": "pointcloud_scape_r_c017_p01_ensemble6", "name": "mesh062 → mesh058", "rank": 4}, {"id": "pointcloud_scape_r_c037_p01_ensemble6", "name": "mesh062 → mesh066", "rank": 5}]}, {"image": "assets/qualitative-selected/scape_r-pointcloud-02-preview.webp", "full": "assets/qualitative-selected/scape_r-pointcloud-02.webp", "width": 1800, "height": 2096, "fullSize": [4183, 4870], "columns": ["Target", "Ours", "SSLMSM", "Diff3F"], "pairs": [{"id": "pointcloud_scape_r_c026_p05_ensemble6", "name": "mesh058 → mesh062", "rank": 6}, {"id": "pointcloud_scape_r_c024_p07_ensemble6", "name": "mesh064 → mesh061", "rank": 7}, {"id": "pointcloud_scape_r_c030_p02_ensemble6", "name": "mesh067 → mesh063", "rank": 8}, {"id": "pointcloud_scape_r_c012_p07_ensemble6", "name": "mesh068 → mesh056", "rank": 9}, {"id": "pointcloud_scape_r_c039_p06_ensemble6", "name": "mesh063 → mesh067", "rank": 10}]}], "count": 10}, {"id": "multishape-surface", "label": "Multi-shape interactions", "pages": [{"image": "assets/qualitative-selected/multishape-surface-selected-01-preview.webp", "full": "assets/qualitative-selected/multishape-surface-selected-01.webp", "width": 1800, "height": 2205, "fullSize": [2859, 3503], "columns": ["Target", "Ours"], "pairs": [{"id": "triplets_51_110__106_dragonfly_seedpod__B", "name": "Dragonfly Seedpod"}, {"id": "triplets_51_110__104_chain_vine__B", "name": "Chain Vine"}, {"id": "triplets_51_110__83_wheel_rope__A", "name": "Wheel Rope"}, {"id": "triplets_51_110__69_bulb_planter__A", "name": "Bulb Planter"}, {"id": "triplets_51_110__51_frog_mushroom__A", "name": "Frog Mushroom"}], "sourceReceipt": "output/reviewer_site_20261123/specific_pairs_20261124/qualitative/pages/supp_benchmarks20_page03_20261123.json"}, {"image": "assets/qualitative-selected/multishape-surface-selected-02-preview.webp", "full": "assets/qualitative-selected/multishape-surface-selected-02.webp", "width": 1800, "height": 2368, "fullSize": [2683, 3530], "columns": ["Target", "Ours"], "pairs": [{"id": "triplets_51_110__92_parrot_swing__A", "name": "Parrot Swing"}, {"id": "triplets_51_110__84_vase_vine__A", "name": "Vase Vine"}, {"id": "triplets_51_110__105_hourglass_corkscrew__B", "name": "Hourglass Corkscrew"}, {"id": "triplets_earlier__47_fork_pasta__B", "name": "Fork Pasta"}, {"id": "triplets_51_110__68_clamp_board__A", "name": "Clamp Board"}], "sourceReceipt": "output/reviewer_site_20261123/specific_pairs_20261124/qualitative/pages/supp_benchmarks20_page04_20261123.json"}], "count": 10}, {"id": "smal_r-surface", "label": "SMAL · surface", "pages": [{"image": "assets/qualitative-selected/smal_r-surface-01-preview.webp", "full": "assets/qualitative-selected/smal_r-surface-01.webp", "width": 1800, "height": 2018, "fullSize": [5571, 6245], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_smal_r_c047_p03_ensemble6", "name": "horse_03 → horse_09", "rank": 13}, {"id": "surface_smal_r_c016_p03_ensemble6", "name": "hippo_01 → hippo_03", "rank": 9}, {"id": "surface_smal_r_c044_p07_ensemble6", "name": "horse_03 → horse_08", "rank": 17}, {"id": "surface_smal_r_c018_p07_ensemble6", "name": "hippo_01 → hippo_04", "rank": 4}, {"id": "surface_smal_r_c044_p06_ensemble6", "name": "horse_02 → horse_08", "rank": 18}]}, {"image": "assets/qualitative-selected/smal_r-surface-02-preview.webp", "full": "assets/qualitative-selected/smal_r-surface-02.webp", "width": 1800, "height": 2005, "fullSize": [5551, 6183], "columns": ["Target", "Ours", "ULRSSM", "Diff3F", "DiffuMatch", "SGMatch", "GAMMA"], "pairs": [{"id": "surface_smal_r_c011_p06_ensemble6", "name": "hippo_04 → hippo_01", "rank": 6}, {"id": "surface_smal_r_c032_p01_ensemble6", "name": "horse_01 → horse_03", "rank": 7}, {"id": "surface_smal_r_c014_p03_ensemble6", "name": "hippo_05 → hippo_02", "rank": 3}, {"id": "surface_smal_r_c028_p01_ensemble6", "name": "horse_09 → horse_01", "rank": 12}, {"id": "surface_smal_r_c012_p00_ensemble6", "name": "hippo_06 → hippo_01", "rank": 2}]}], "count": 10}]};
+window.GTM_QUALITATIVE = {
+  "groups": [
+    {
+      "id": "objaverse-surface",
+      "label": "Objaverse–AniMatch",
+      "count": 30,
+      "columns": [
+        "Target",
+        "Ours",
+        "Diff3F",
+        "NSR"
+      ],
+      "pairs": [
+        {
+          "id": "C1568",
+          "name": "Peaky The Frog",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1568/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1568/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1568/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1568/nsr.webp"
+          ]
+        },
+        {
+          "id": "C070",
+          "name": "golem5",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C070/target.webp",
+            "assets/comparison-rows/objaverse-surface/C070/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C070/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C070/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1184",
+          "name": "Wooden Playground Horse",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1184/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1184/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1184/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1184/nsr.webp"
+          ]
+        },
+        {
+          "id": "C862",
+          "name": "Amanita Mushroom Animated",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C862/target.webp",
+            "assets/comparison-rows/objaverse-surface/C862/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C862/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C862/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1214",
+          "name": "Rotuko's brother Alien",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1214/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1214/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1214/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1214/nsr.webp"
+          ]
+        },
+        {
+          "id": "C230",
+          "name": "T-rex-skeleton-rigged-and-animated",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C230/target.webp",
+            "assets/comparison-rows/objaverse-surface/C230/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C230/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C230/nsr.webp"
+          ]
+        },
+        {
+          "id": "C262",
+          "name": "Neon christmas tree - Day 12",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C262/target.webp",
+            "assets/comparison-rows/objaverse-surface/C262/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C262/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C262/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1261",
+          "name": "Hand",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1261/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1261/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1261/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1261/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1783",
+          "name": "Birds",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1783/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1783/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1783/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1783/nsr.webp"
+          ]
+        },
+        {
+          "id": "C716",
+          "name": "Week 2 Tree Character",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C716/target.webp",
+            "assets/comparison-rows/objaverse-surface/C716/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C716/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C716/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1384",
+          "name": "Animated ReptiSect - El Chuna - Mixture",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1384/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1384/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1384/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1384/nsr.webp"
+          ]
+        },
+        {
+          "id": "C964",
+          "name": "Stylized Falcon",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C964/target.webp",
+            "assets/comparison-rows/objaverse-surface/C964/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C964/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C964/nsr.webp"
+          ]
+        },
+        {
+          "id": "C472",
+          "name": "Skeleton Enemy Animation",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C472/target.webp",
+            "assets/comparison-rows/objaverse-surface/C472/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C472/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C472/nsr.webp"
+          ]
+        },
+        {
+          "id": "C042",
+          "name": "butterfly",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C042/target.webp",
+            "assets/comparison-rows/objaverse-surface/C042/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C042/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C042/nsr.webp"
+          ]
+        },
+        {
+          "id": "C224",
+          "name": "Dodecagon Dissection",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C224/target.webp",
+            "assets/comparison-rows/objaverse-surface/C224/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C224/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C224/nsr.webp"
+          ]
+        },
+        {
+          "id": "C788",
+          "name": "Mythic Dragon Variant Rig",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C788/target.webp",
+            "assets/comparison-rows/objaverse-surface/C788/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C788/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C788/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1900",
+          "name": "Spider",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1900/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1900/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1900/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1900/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1819",
+          "name": "Monster Walk Animation",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1819/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1819/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1819/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1819/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1001",
+          "name": "Neon mushrooms - Day 1",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1001/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1001/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1001/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1001/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1804",
+          "name": "Void Walker",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1804/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1804/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1804/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1804/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1412",
+          "name": "Rhino Dali style",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1412/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1412/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1412/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1412/nsr.webp"
+          ]
+        },
+        {
+          "id": "C867",
+          "name": "Animated Hovering Flying Hummingbird Loop",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C867/target.webp",
+            "assets/comparison-rows/objaverse-surface/C867/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C867/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C867/nsr.webp"
+          ]
+        },
+        {
+          "id": "C997",
+          "name": "Scissor Lift",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C997/target.webp",
+            "assets/comparison-rows/objaverse-surface/C997/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C997/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C997/nsr.webp"
+          ]
+        },
+        {
+          "id": "C976",
+          "name": "Friendly Robot",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C976/target.webp",
+            "assets/comparison-rows/objaverse-surface/C976/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C976/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C976/nsr.webp"
+          ]
+        },
+        {
+          "id": "C369",
+          "name": "a squidboi idle",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C369/target.webp",
+            "assets/comparison-rows/objaverse-surface/C369/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C369/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C369/nsr.webp"
+          ]
+        },
+        {
+          "id": "C723",
+          "name": "Warcraft Infernal Concept",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C723/target.webp",
+            "assets/comparison-rows/objaverse-surface/C723/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C723/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C723/nsr.webp"
+          ]
+        },
+        {
+          "id": "C137",
+          "name": "tuna fish",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C137/target.webp",
+            "assets/comparison-rows/objaverse-surface/C137/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C137/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C137/nsr.webp"
+          ]
+        },
+        {
+          "id": "C538",
+          "name": "Run Petalcopter Ooblet",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C538/target.webp",
+            "assets/comparison-rows/objaverse-surface/C538/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C538/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C538/nsr.webp"
+          ]
+        },
+        {
+          "id": "C578",
+          "name": "Insectoid Monster Rig",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C578/target.webp",
+            "assets/comparison-rows/objaverse-surface/C578/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C578/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C578/nsr.webp"
+          ]
+        },
+        {
+          "id": "C800",
+          "name": "Lowpoly Robots",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C800/target.webp",
+            "assets/comparison-rows/objaverse-surface/C800/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C800/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C800/nsr.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrec07-surface",
+      "label": "SHREC07",
+      "count": 5,
+      "columns": [
+        "Target",
+        "Ours",
+        "Ours + Spec.-ICP",
+        "Ours + ZoomOut"
+      ],
+      "pairs": [
+        {
+          "id": "shrec07_a10_c078_p04",
+          "name": "Horse to giraffe",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c077_p01",
+          "name": "Dog to pig",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c030_p01",
+          "name": "Rectangular table to circular table",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c057_p03",
+          "name": "Armadillo",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c021_p01",
+          "name": "Chair to chair",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/zoomout.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt4d_r_inter-surface",
+      "label": "DT4D inter-class",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours",
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
+      ],
+      "pairs": [
+        {
+          "id": "surface_dt4d_inter_01",
+          "name": "mannequin/Running048 to crypto/Standing2HMagicAttack01058",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_01/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_03",
+          "name": "mannequin/StandingCoverTurn015 to crypto/StandingReactLargeFromLeft001",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_03/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_06",
+          "name": "crypto/StandingReactLargeFromLeft016 to prisoner/Falling257",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_06/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_09",
+          "name": "crypto/Standing2HMagicAttack01081 to prisoner/Falling257",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_09/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_04",
+          "name": "crypto/Standing2HMagicAttack01058 to zlorp/DancingRunningMan305",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_04/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_07",
+          "name": "crypto/StandingReactLargeFromLeft021 to zlorp/DancingRunningMan259",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_07/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_02",
+          "name": "crypto/Standing2HMagicAttack01034 to drake/InvertedDoubleKickToKipUp189",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_02/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_10",
+          "name": "crypto/StandingReactLargeFromLeft005 to drake/InvertedDoubleKickToKipUp194",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_10/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_40",
+          "name": "drake/InvertedDoubleKickToKipUp194 to crypto/StandingReactLargeFromLeft001",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_40/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_dt4d_inter_45",
+          "name": "drake/InvertedDoubleKickToKipUp183 to crypto/StandingReactLargeFromLeft001",
+          "images": [
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/target.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/ours.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/ulrssm.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/diff3f.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/diffumatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/sgmatch.webp",
+            "assets/comparison-rows/dt4d_r_inter-surface/surface_dt4d_inter_45/gamma.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topkids-surface",
+      "label": "TOPKIDS",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours",
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
+      ],
+      "pairs": [
+        {
+          "id": "surface_topkids_c001_p00_ensemble6",
+          "name": "kid02 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c003_p05_ensemble6",
+          "name": "kid23 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c001_p03_ensemble6",
+          "name": "kid05 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c003_p00_ensemble6",
+          "name": "kid18 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c003_p06_ensemble6",
+          "name": "kid24 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c002_p00_ensemble6",
+          "name": "kid10 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c001_p05_ensemble6",
+          "name": "kid07 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c000_p00_ensemble6",
+          "name": "kid01 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c001_p02_ensemble6",
+          "name": "kid04 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c002_p06_ensemble6",
+          "name": "kid16 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/gamma.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scape_r-surface",
+      "label": "SCAPE",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours",
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
+      ],
+      "pairs": [
+        {
+          "id": "surface_scape_r_c017_p04_ensemble6",
+          "name": "mesh065 → mesh058",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p04_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c034_p01_ensemble6",
+          "name": "mesh058 → mesh065",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c027_p05_ensemble6",
+          "name": "mesh066 → mesh062",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c027_p05_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c037_p01_ensemble6",
+          "name": "mesh062 → mesh066",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c037_p01_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c039_p06_ensemble6",
+          "name": "mesh063 → mesh067",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c039_p06_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c041_p03_ensemble6",
+          "name": "mesh056 → mesh068",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c041_p03_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c024_p07_ensemble6",
+          "name": "mesh064 → mesh061",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c024_p07_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c012_p07_ensemble6",
+          "name": "mesh068 → mesh056",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c012_p07_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c004_p04_ensemble6",
+          "name": "mesh061 → mesh053",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c004_p04_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_scape_r_c026_p05_ensemble6",
+          "name": "mesh058 → mesh062",
+          "images": [
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c026_p05_ensemble6/gamma.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scape_r-pointcloud",
+      "label": "SCAPE point-clouds",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours",
+        "SSLMSM",
+        "Diff3F"
+      ],
+      "pairs": [
+        {
+          "id": "pointcloud_scape_r_c017_p04_ensemble6",
+          "name": "mesh065 → mesh058",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p04_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p04_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p04_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p04_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c034_p01_ensemble6",
+          "name": "mesh058 → mesh065",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c027_p05_ensemble6",
+          "name": "mesh066 → mesh062",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c027_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c027_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c027_p05_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c027_p05_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c017_p01_ensemble6",
+          "name": "mesh062 → mesh058",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p01_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p01_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p01_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c037_p01_ensemble6",
+          "name": "mesh062 → mesh066",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c037_p01_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c037_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c037_p01_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c037_p01_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c026_p05_ensemble6",
+          "name": "mesh058 → mesh062",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c024_p07_ensemble6",
+          "name": "mesh064 → mesh061",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c030_p02_ensemble6",
+          "name": "mesh067 → mesh063",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c012_p07_ensemble6",
+          "name": "mesh068 → mesh056",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c039_p06_ensemble6",
+          "name": "mesh063 → mesh067",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c039_p06_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c039_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c039_p06_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c039_p06_ensemble6/diff3f.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multishape-surface",
+      "label": "Multi-shape interactions",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours"
+      ],
+      "pairs": [
+        {
+          "id": "triplets_51_110__106_dragonfly_seedpod__B",
+          "name": "Dragonfly Seedpod",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__106_dragonfly_seedpod__B/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__106_dragonfly_seedpod__B/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__104_chain_vine__B",
+          "name": "Chain Vine",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__104_chain_vine__B/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__104_chain_vine__B/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__83_wheel_rope__A",
+          "name": "Wheel Rope",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__83_wheel_rope__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__83_wheel_rope__A/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__69_bulb_planter__A",
+          "name": "Bulb Planter",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__69_bulb_planter__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__69_bulb_planter__A/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__51_frog_mushroom__A",
+          "name": "Frog Mushroom",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__51_frog_mushroom__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__51_frog_mushroom__A/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__92_parrot_swing__A",
+          "name": "Parrot Swing",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__92_parrot_swing__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__92_parrot_swing__A/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__84_vase_vine__A",
+          "name": "Vase Vine",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__84_vase_vine__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__84_vase_vine__A/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__105_hourglass_corkscrew__B",
+          "name": "Hourglass Corkscrew",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__105_hourglass_corkscrew__B/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__105_hourglass_corkscrew__B/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_earlier__47_fork_pasta__B",
+          "name": "Fork Pasta",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_earlier__47_fork_pasta__B/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_earlier__47_fork_pasta__B/ours.webp"
+          ]
+        },
+        {
+          "id": "triplets_51_110__68_clamp_board__A",
+          "name": "Clamp Board",
+          "images": [
+            "assets/comparison-rows/multishape-surface/triplets_51_110__68_clamp_board__A/target.webp",
+            "assets/comparison-rows/multishape-surface/triplets_51_110__68_clamp_board__A/ours.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smal_r-surface",
+      "label": "SMAL",
+      "count": 10,
+      "columns": [
+        "Target",
+        "Ours",
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
+      ],
+      "pairs": [
+        {
+          "id": "surface_smal_r_c047_p03_ensemble6",
+          "name": "horse 03 → horse 09",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p03_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c016_p03_ensemble6",
+          "name": "hippo 01 → hippo 03",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c016_p03_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c044_p07_ensemble6",
+          "name": "horse 03 → horse 08",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p07_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c018_p07_ensemble6",
+          "name": "hippo 01 → hippo 04",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c044_p06_ensemble6",
+          "name": "horse 02 → horse 08",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c044_p06_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c011_p06_ensemble6",
+          "name": "hippo 04 → hippo 01",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c011_p06_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c032_p01_ensemble6",
+          "name": "horse 01 → horse 03",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c032_p01_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c014_p03_ensemble6",
+          "name": "hippo 05 → hippo 02",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c014_p03_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c028_p01_ensemble6",
+          "name": "horse 09 → horse 01",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c012_p00_ensemble6",
+          "name": "hippo 06 → hippo 01",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00_ensemble6/gamma.webp"
+          ]
+        }
+      ]
+    }
+  ]
+};

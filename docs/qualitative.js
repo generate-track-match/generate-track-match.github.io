@@ -3,47 +3,119 @@
   const $ = selector => document.querySelector(selector);
   const groups = window.GTM_QUALITATIVE.groups;
   const params = new URLSearchParams(location.search);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 6000;
   let group = groups.find(g => g.id === params.get('qualitative')) || groups[0];
-  let pageIndex = Math.max(0, Math.min(group.pages.length - 1, (parseInt(params.get('sheet'), 10) || 1) - 1));
-  const selector = $('#qualitative-page');
-  function render() {
-    const sheet = group.pages[pageIndex];
-    $('#qualitative-benchmark-title').textContent = group.label;
-    $('#qualitative-count').textContent = `${group.count} pairs`;
-    $('#qualitative-benchmarks').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.qualitative === group.id)));
-    selector.replaceChildren();
-    group.pages.forEach((p, index) => {
-      const option = document.createElement('option');
-      option.value = index;
-      option.textContent = `${index + 1} of ${group.pages.length}`;
-      selector.append(option);
+  let index = Math.max(0, group.pairs.findIndex(p => p.id === params.get('comparisonPair')));
+  const host = $('#comparison-row');
+  const previous = $('#qualitative-previous');
+  const next = $('#qualitative-next');
+  const pause = $('#comparison-pause');
+  let paused = reducedMotion.matches;
+  let visible = false;
+  let transitioning = false;
+  let elapsed = 0;
+  let lastTick = performance.now();
+  let preloaded = [];
+
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function controls() {
+    previous.disabled = next.disabled = transitioning || group.pairs.length < 2;
+    $('#qualitative-benchmarks').querySelectorAll('button').forEach(button => {
+      button.disabled = transitioning;
+      button.setAttribute('aria-pressed', String(button.dataset.qualitative === group.id));
     });
-    selector.value = pageIndex;
-    const image = $('#qualitative-image');
-    image.width = sheet.width; image.height = sheet.height;
-    image.alt = `${group.label}. Columns: ${sheet.columns.join(', ')}. Shape pairs: ${sheet.pairs.map(p => p.name.replaceAll('_', ' ')).join('; ')}.`;
-    image.src = sheet.image;
-    image.srcset = `${sheet.image} ${sheet.width}w, ${sheet.full} ${sheet.fullSize[0]}w`;
-    image.sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1400px) calc(100vw - 64px), 1336px';
-    for (const id of ['#qualitative-full', '#qualitative-image-link']) $(id).href = sheet.full;
-    $('#qualitative-image-link').setAttribute('aria-label', `Open ${group.label} comparison sheet ${pageIndex + 1} at full resolution`);
-    $('#qualitative-previous').disabled = false;
-    $('#qualitative-next').disabled = false;
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label', paused ? 'Play automatic comparisons' : 'Pause automatic comparisons');
+    $('#comparison-countdown').textContent = paused ? 'Paused' : `Next in ${Math.ceil((duration - elapsed) / 1000)}s`;
+    $('#comparison-progress').value = elapsed / duration;
   }
-  function updateURL() {
-    const url = new URL(location.href);
-    url.searchParams.set('qualitative', group.id);
-    url.searchParams.set('sheet', pageIndex + 1);
-    history.replaceState(null, '', url);
+  function preloadNext() {
+    preloaded = group.pairs[(index + 1) % group.pairs.length].images.map(src => {
+      const image = new Image(); image.src = src; return image;
+    });
   }
-  for (const g of groups) {
-    const button = document.createElement('button');
-    button.type = 'button'; button.dataset.qualitative = g.id; button.textContent = g.label;
-    button.addEventListener('click', () => {group = g; pageIndex = 0; render(); updateURL();});
+  async function render(direction = 0, updateURL = false) {
+    transitioning = true;
+    controls();
+    const pair = group.pairs[index];
+    const slide = node('div', 'comparison-slide');
+    slide.style.setProperty('--comparison-columns', group.columns.length);
+    const images = [];
+    group.columns.forEach((label, column) => {
+      const figure = node('figure', 'comparison-panel');
+      const caption = node('figcaption', '', label);
+      const link = node('a');
+      link.href = pair.images[column]; link.target = '_blank'; link.rel = 'noopener';
+      link.setAttribute('aria-label', `Open ${pair.name}: ${label}`);
+      const image = node('img'); image.src = pair.images[column];
+      image.alt = `${pair.name}: ${label}`; image.width = image.height = 800;
+      image.decoding = 'async';
+      images.push(image); link.append(image); figure.append(caption, link); slide.append(figure);
+    });
+    // Decode before sliding to avoid an empty frame when a new pair arrives.
+    await Promise.allSettled(images.map(image => image.decode()));
+    const old = host.firstElementChild;
+    $('#qualitative-benchmark-title').textContent = group.label;
+    $('#comparison-pair-name').textContent = pair.name;
+    $('#qualitative-count').textContent = `${index + 1} / ${group.pairs.length}`;
+    host.dataset.pair = pair.id;
+    host.dataset.benchmark = group.id;
+    if (old && direction && !reducedMotion.matches) {
+      old.classList.add('comparison-outgoing'); old.inert = true;
+      old.setAttribute('aria-hidden', 'true'); host.append(slide);
+      const timing = {duration: 260, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both'};
+      const animations = [
+        old.animate([{transform: 'translateX(0)'}, {transform: `translateX(${-direction * 100}%)`}], timing),
+        slide.animate([{transform: `translateX(${direction * 100}%)`}, {transform: 'translateX(0)'}], timing)
+      ];
+      await Promise.allSettled(animations.map(animation => animation.finished));
+      old.remove(); animations.forEach(animation => animation.cancel());
+    } else host.replaceChildren(slide);
+    elapsed = 0; lastTick = performance.now(); transitioning = false;
+    controls(); preloadNext();
+    $('#comparison-announcement').textContent = `${group.label}. ${pair.name}. Pair ${index + 1} of ${group.pairs.length}.`;
+    if (updateURL) {
+      const url = new URL(location.href);
+      url.searchParams.set('qualitative', group.id);
+      url.searchParams.set('comparisonPair', pair.id);
+      url.searchParams.delete('sheet'); history.replaceState(null, '', url);
+    }
+  }
+  function move(direction) {
+    if (transitioning) return;
+    index = (index + direction + group.pairs.length) % group.pairs.length;
+    render(direction, true);
+  }
+  groups.forEach(g => {
+    const button = node('button', '', g.label);
+    button.type = 'button'; button.dataset.qualitative = g.id;
+    button.addEventListener('click', () => {
+      if (transitioning || group === g) return;
+      group = g; index = 0; render(0, true);
+    });
     $('#qualitative-benchmarks').append(button);
-  }
-  selector.addEventListener('change', () => {pageIndex = Number(selector.value); render(); updateURL();});
-  $('#qualitative-previous').addEventListener('click', () => {pageIndex = (pageIndex - 1 + group.pages.length) % group.pages.length; render(); updateURL();});
-  $('#qualitative-next').addEventListener('click', () => {pageIndex = (pageIndex + 1) % group.pages.length; render(); updateURL();});
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  pause.addEventListener('click', () => {paused = !paused; lastTick = performance.now(); controls();});
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    lastTick = performance.now();
+  }, {threshold: .2}).observe($('#comparison-viewport'));
+  document.addEventListener('visibilitychange', () => {lastTick = performance.now();});
+  setInterval(() => {
+    const now = performance.now();
+    const delta = Math.min(now - lastTick, 250); lastTick = now;
+    if (!visible || document.hidden || paused || transitioning) return;
+    elapsed = Math.min(duration, elapsed + delta);
+    controls();
+    if (elapsed >= duration) move(1);
+  }, 100);
   render();
 })();

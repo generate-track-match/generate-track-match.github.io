@@ -15,13 +15,13 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261204-all-benchmarks">
+  <link rel="stylesheet" href="project.css?v=20261205-comparison-rows">
   <script defer src="project.js?v=20261204-autoplay"></script>
   <script defer src="method-animation.js?v=20261204"></script>
   <script defer src="data.js?v=20261205-failure-dog-bone"></script>
   <script defer src="objaverse-examples.js?v=20261205-wrap"></script>
-  <script defer src="qualitative-data.js"></script>
-  <script defer src="qualitative.js?v=20261205-wrap"></script>
+  <script defer src="qualitative-data.js?v=20261205-comparison-rows"></script>
+  <script defer src="qualitative.js?v=20261205-comparison-rows"></script>
 </head>
 <body>
   <a class="skip-link" href="#abstract">Skip to content</a>
@@ -135,12 +135,16 @@
       <div class="section-heading"><div><h2 id="qualitative-title">Comparisons</h2></div></div>
       <div id="qualitative-benchmarks" class="benchmark-buttons" role="group" aria-label="Choose a qualitative benchmark"></div>
       <div class="gallery-toolbar">
-        <div class="selection"><h3 id="qualitative-benchmark-title"></h3><p id="qualitative-count"></p></div>
-        <a id="qualitative-full" class="full-image-link" target="_blank" rel="noopener">Full resolution</a>
+        <div class="selection"><h3 id="qualitative-benchmark-title"></h3><p id="comparison-pair-name"></p></div>
+        <div class="comparison-controls">
+          <span id="qualitative-count"></span>
+          <div class="pager"><button id="qualitative-previous" type="button">Previous</button><button id="qualitative-next" type="button">Next</button></div>
+        </div>
       </div>
       <p class="view-note">Matching colors indicate corresponding regions.</p>
-      <div class="qualitative-pages"><label for="qualitative-page">Sheet</label><select id="qualitative-page"></select><div class="pager"><button id="qualitative-previous" type="button">Previous</button><button id="qualitative-next" type="button">Next</button></div></div>
-      <figure class="qualitative-sheet"><a id="qualitative-image-link" target="_blank" rel="noopener"><img id="qualitative-image" loading="lazy" alt=""></a></figure>
+      <div class="comparison-viewport" id="comparison-viewport"><div id="comparison-row"></div></div>
+      <div class="comparison-timer"><span id="comparison-countdown">Next in 6s</span><progress id="comparison-progress" max="1" value="0" aria-label="Time until next comparison"></progress><button id="comparison-pause" type="button" class="quiet-button">Pause</button></div>
+      <p id="comparison-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
     </section>
     <section class="citation section" id="citation" aria-labelledby="citation-title">
       <div class="section-heading"><div><h2 id="citation-title">Citation</h2></div><button class="copy-button" id="copy-citation" type="button">Copy BibTeX</button></div>
