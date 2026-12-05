@@ -489,6 +489,15 @@ window.GTM_DATA = {
       "label": "DT4D inter-class",
       "pairs": [
         {
+          "id": "surface_dt4d_r_inter_c990_p00",
+          "name": "crypto/Standing2HMagicAttack01034 → prisoner/Strafing024",
+          "shortId": "",
+          "single": "assets/videos/surface_dt4d_r_inter_c990_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_dt4d_r_inter_c990_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_dt4d_r_inter_c990_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_dt4d_r_inter_c990_p00/target-soft-shadow.svg"
+        },
+        {
           "id": "surface_dt4d_r_inter_c817_p00",
           "name": "crypto/StandingReactLargeFromLeft010 → ninja/BrooklynUprock140",
           "shortId": "",
@@ -758,6 +767,33 @@ window.GTM_DATA = {
       "id": "smal_r-surface",
       "label": "SMAL",
       "pairs": [
+        {
+          "id": "surface_smal_r_c002_p03",
+          "name": "horse_03 → cougar_01",
+          "shortId": "",
+          "single": "assets/videos/surface_smal_r_c002_p03/single.mp4",
+          "singlePoster": "assets/videos/surface_smal_r_c002_p03/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_smal_r_c002_p03/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_smal_r_c002_p03/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_smal_r_c010_p07",
+          "name": "cougar_01 → hippo_01",
+          "shortId": "",
+          "single": "assets/videos/surface_smal_r_c010_p07/single.mp4",
+          "singlePoster": "assets/videos/surface_smal_r_c010_p07/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_smal_r_c010_p07/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_smal_r_c010_p07/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_smal_r_c046_p07",
+          "name": "hippo_05 → horse_09",
+          "shortId": "",
+          "single": "assets/videos/surface_smal_r_c046_p07/single.mp4",
+          "singlePoster": "assets/videos/surface_smal_r_c046_p07/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_smal_r_c046_p07/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_smal_r_c046_p07/target-soft-shadow.svg"
+        },
         {
           "id": "surface_smal_r_c028_p01",
           "name": "horse_09 → horse_01",
