@@ -314,64 +314,147 @@ window.GTM_QUALITATIVE = {
       ]
     },
     {
-      "id": "shrec07-surface",
-      "label": "SHREC07",
-      "count": 5,
+      "id": "topkids-surface",
+      "label": "TOPKIDS",
+      "count": 10,
       "columns": [
         "Target",
         "Ours",
-        "Ours + Spec.-ICP",
-        "Ours + ZoomOut"
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
       ],
       "pairs": [
         {
-          "id": "shrec07_a10_c078_p04",
-          "name": "Horse to giraffe",
+          "id": "surface_topkids_c001_p00_ensemble6",
+          "name": "kid02 → kid00",
           "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/zoomout.webp"
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/gamma.webp"
           ]
         },
         {
-          "id": "shrec07_a10_c077_p01",
-          "name": "Dog to pig",
+          "id": "surface_topkids_c003_p05_ensemble6",
+          "name": "kid23 → kid00",
           "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/zoomout.webp"
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/gamma.webp"
           ]
         },
         {
-          "id": "shrec07_a10_c030_p01",
-          "name": "Rectangular table to circular table",
+          "id": "surface_topkids_c001_p03_ensemble6",
+          "name": "kid05 → kid00",
           "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/zoomout.webp"
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/gamma.webp"
           ]
         },
         {
-          "id": "shrec07_a10_c057_p03",
-          "name": "Armadillo",
+          "id": "surface_topkids_c003_p00_ensemble6",
+          "name": "kid18 → kid00",
           "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/zoomout.webp"
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/gamma.webp"
           ]
         },
         {
-          "id": "shrec07_a10_c021_p01",
-          "name": "Chair to chair",
+          "id": "surface_topkids_c003_p06_ensemble6",
+          "name": "kid24 → kid00",
           "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/zoomout.webp"
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c002_p00_ensemble6",
+          "name": "kid10 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c001_p05_ensemble6",
+          "name": "kid07 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c000_p00_ensemble6",
+          "name": "kid01 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c001_p02_ensemble6",
+          "name": "kid04 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_topkids_c002_p06_ensemble6",
+          "name": "kid16 → kid00",
+          "images": [
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/target.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ours.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diff3f.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/gamma.webp"
           ]
         }
       ]
@@ -523,9 +606,9 @@ window.GTM_QUALITATIVE = {
       ]
     },
     {
-      "id": "topkids-surface",
-      "label": "TOPKIDS",
-      "count": 10,
+      "id": "smal_r-surface",
+      "label": "SMAL",
+      "count": 15,
       "columns": [
         "Target",
         "Ours",
@@ -537,133 +620,198 @@ window.GTM_QUALITATIVE = {
       ],
       "pairs": [
         {
-          "id": "surface_topkids_c001_p00_ensemble6",
-          "name": "kid02 → kid00",
+          "id": "surface_smal_r_c003_p01",
+          "name": "horse_09 → cougar_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p00_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c003_p05_ensemble6",
-          "name": "kid23 → kid00",
+          "id": "surface_smal_r_c046_p02",
+          "name": "cougar_04 → horse_09",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p05_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c001_p03_ensemble6",
-          "name": "kid05 → kid00",
+          "id": "surface_smal_r_c020_p07",
+          "name": "cougar_01 → hippo_05",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p03_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c003_p00_ensemble6",
-          "name": "kid18 → kid00",
+          "id": "surface_smal_r_c047_p00",
+          "name": "hippo_06 → horse_09",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p00_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c003_p06_ensemble6",
-          "name": "kid24 → kid00",
+          "id": "surface_smal_r_c001_p06",
+          "name": "hippo_04 → cougar_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c003_p06_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c002_p00_ensemble6",
-          "name": "kid10 → kid00",
+          "id": "surface_smal_r_c012_p03",
+          "name": "horse_03 → hippo_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p00_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c001_p05_ensemble6",
-          "name": "kid07 → kid00",
+          "id": "surface_smal_r_c002_p03",
+          "name": "horse_03 → cougar_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p05_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c000_p00_ensemble6",
-          "name": "kid01 → kid00",
+          "id": "surface_smal_r_c010_p07",
+          "name": "cougar_01 → hippo_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c000_p00_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c001_p02_ensemble6",
-          "name": "kid04 → kid00",
+          "id": "surface_smal_r_c046_p07",
+          "name": "hippo_05 → horse_09",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c001_p02_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/gamma.webp"
           ]
         },
         {
-          "id": "surface_topkids_c002_p06_ensemble6",
-          "name": "kid16 → kid00",
+          "id": "surface_smal_r_c028_p01",
+          "name": "horse_09 → horse_01",
           "images": [
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/target.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ours.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diff3f.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/topkids-surface/surface_topkids_c002_p06_ensemble6/gamma.webp"
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c018_p07",
+          "name": "hippo_01 → hippo_04",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c049_p07",
+          "name": "horse_03 → horse_10",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c012_p00",
+          "name": "hippo_06 → hippo_01",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c027_p03",
+          "name": "horse_03 → horse_01",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/gamma.webp"
+          ]
+        },
+        {
+          "id": "surface_smal_r_c023_p07",
+          "name": "hippo_01 → hippo_06",
+          "images": [
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/target.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/ours.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/ulrssm.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/diff3f.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/diffumatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/sgmatch.webp",
+            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/gamma.webp"
           ]
         }
       ]
@@ -928,6 +1076,69 @@ window.GTM_QUALITATIVE = {
       ]
     },
     {
+      "id": "shrec07-surface",
+      "label": "SHREC07",
+      "count": 5,
+      "columns": [
+        "Target",
+        "Ours",
+        "Ours + Spec.-ICP",
+        "Ours + ZoomOut"
+      ],
+      "pairs": [
+        {
+          "id": "shrec07_a10_c078_p04",
+          "name": "Horse to giraffe",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c077_p01",
+          "name": "Dog to pig",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c030_p01",
+          "name": "Rectangular table to circular table",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c057_p03",
+          "name": "Armadillo",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c021_p01",
+          "name": "Chair to chair",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/zoomout.webp"
+          ]
+        }
+      ]
+    },
+    {
       "id": "multishape-surface",
       "label": "Multi-shape interactions",
       "count": 10,
@@ -1014,217 +1225,6 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/multishape-surface/triplets_51_110__68_clamp_board__A/target.webp",
             "assets/comparison-rows/multishape-surface/triplets_51_110__68_clamp_board__A/ours.webp"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "smal_r-surface",
-      "label": "SMAL",
-      "count": 15,
-      "columns": [
-        "Target",
-        "Ours",
-        "ULRSSM",
-        "Diff3F",
-        "DiffuMatch",
-        "SGMatch",
-        "GAMMA"
-      ],
-      "pairs": [
-        {
-          "id": "surface_smal_r_c003_p01",
-          "name": "horse_09 → cougar_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c003_p01/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c046_p02",
-          "name": "cougar_04 → horse_09",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p02/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c020_p07",
-          "name": "cougar_01 → hippo_05",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c020_p07/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c047_p00",
-          "name": "hippo_06 → horse_09",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c047_p00/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c001_p06",
-          "name": "hippo_04 → cougar_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c001_p06/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c012_p03",
-          "name": "horse_03 → hippo_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p03/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c002_p03",
-          "name": "horse_03 → cougar_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c002_p03/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c010_p07",
-          "name": "cougar_01 → hippo_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c010_p07/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c046_p07",
-          "name": "hippo_05 → horse_09",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c046_p07/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c028_p01",
-          "name": "horse_09 → horse_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c028_p01/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c018_p07",
-          "name": "hippo_01 → hippo_04",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c018_p07/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c049_p07",
-          "name": "horse_03 → horse_10",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c049_p07/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c012_p00",
-          "name": "hippo_06 → hippo_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c012_p00/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c027_p03",
-          "name": "horse_03 → horse_01",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c027_p03/gamma.webp"
-          ]
-        },
-        {
-          "id": "surface_smal_r_c023_p07",
-          "name": "hippo_01 → hippo_06",
-          "images": [
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/target.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/ours.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/ulrssm.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/diff3f.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/diffumatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/sgmatch.webp",
-            "assets/comparison-rows/smal_r-surface/surface_smal_r_c023_p07/gamma.webp"
           ]
         }
       ]
