@@ -129,6 +129,7 @@
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   pause.addEventListener('click', () => {paused = !paused; lastTick = performance.now(); controls();});
+  host.addEventListener('gtm-3d-interaction', () => {paused = true; lastTick = performance.now(); controls();});
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
     lastTick = performance.now();

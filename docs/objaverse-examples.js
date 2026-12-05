@@ -179,6 +179,7 @@
     }
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
+    host.addEventListener('gtm-3d-interaction', () => {manuallyPaused = true; video?.pause();});
     document.addEventListener('visibilitychange', updatePlayback);
     render();
   }

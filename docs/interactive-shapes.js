@@ -1,0 +1,215 @@
+import * as THREE from './vendor/three-0.187.0/three.module.min.js';
+
+// One WebGL context serves the visible panels. Idle panels retain their last frame.
+// Original XYZ colors and Cycles diffuse illumination stay attached to the vertices.
+const controllers = new Map();
+const payloads = new Map();
+let renderer;
+let config;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const linear = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+function getRenderer() {
+  if (!renderer) {
+    renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.setClearColor(0xffffff, 1);
+  }
+  return renderer;
+}
+async function loadModel(id) {
+  if (!payloads.has(id)) payloads.set(id, (async () => {
+    const model = config.models[id];
+    const response = await fetch(model.binary);
+    if (!response.ok) throw Error('Geometry download failed');
+    const downloaded = await response.arrayBuffer();
+    const signature = new Uint8Array(downloaded, 0, Math.min(2, downloaded.byteLength));
+    const buffer = signature[0] === 31 && signature[1] === 139
+      ? await new Response(new Blob([downloaded]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+      : downloaded;
+    if (buffer.byteLength !== model.bytes) throw Error('Incomplete geometry');
+    const arrays = {};
+    for (const [name, spec] of Object.entries(model.arrays)) {
+      arrays[name] = new (spec.type === 'u32' ? Uint32Array : Float32Array)(buffer, spec.offset, spec.length);
+    }
+    const shadows = {};
+    await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
+      const image = new Image(); image.src = geometry.shadow; await image.decode(); shadows[role] = image;
+    }));
+    return {model, arrays, shadows};
+  })());
+  return payloads.get(id);
+}
+
+class ShapeRow {
+  constructor(root, id, kind) {
+    this.root = root; this.id = id; this.kind = kind; this.views = [];
+    this.state = {yaw: 0, pitch: 0, zoom: 1};
+    this.abort = new AbortController(); this.disposed = false; this.visible = false;
+    root.dataset.interactive3d = 'waiting';
+    this.observer = new IntersectionObserver(entries => {
+      this.visible = entries[0].isIntersecting;
+      if (this.visible) { this.load(); this.schedule(); }
+    }, {threshold: .01});
+    this.observer.observe(root);
+    this.resize = new ResizeObserver(() => this.schedule()); this.resize.observe(root);
+  }
+  async load() {
+    if (this.loading || this.disposed) return;
+    this.loading = true;
+    try {
+      const {model, arrays, shadows} = await loadModel(this.id);
+      if (this.disposed || !this.root.isConnected) return;
+      getRenderer(); this.model = model; this.textures = {};
+      for (const [role, image] of Object.entries(shadows)) {
+        const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true;
+        this.textures[role] = texture;
+      }
+      const panels = this.kind === 'video'
+        ? [['ours', this.root.querySelector('.example-source .example-media')], ['target', this.root.querySelector('.example-target .example-media')]]
+        : [...this.root.querySelectorAll('.comparison-enlarge')].map((el, i) => [model.roles[i], el]);
+      for (const [role, element] of panels) {
+        const geometryRole = role === 'target' ? 'target' : 'source';
+        const spec = model.geometry[geometryRole];
+        const positions = arrays[geometryRole + '_positions'];
+        const lighting = arrays[geometryRole + '_lighting'];
+        const originalColors = arrays[role + '_colors'];
+        const colors = new Float32Array(positions.length);
+        for (let i = 0; i < positions.length / 3; i++) {
+          const original = Math.floor(i / spec.repeat) * 3;
+          for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * lighting[i * 3 + j];
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geometry.setIndex(new THREE.BufferAttribute(arrays[geometryRole + '_indices'], 1));
+        const material = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide});
+        const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
+        scene.add(new THREE.Mesh(geometry, material));
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize, spec.shadowSize), new THREE.MeshBasicMaterial({map: this.textures[geometryRole]}));
+        floor.position.z = spec.ground; scene.add(floor);
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 100); camera.up.set(0, 0, 1);
+        const image = element.querySelector('img');
+        const canvas = document.createElement('canvas'); canvas.className = 'interactive-shape-canvas'; canvas.setAttribute('aria-hidden', 'true');
+        element.classList.add('interactive-3d-panel'); element.append(canvas);
+        element.title = 'Drag to rotate. Scroll or pinch to zoom. Arrow keys rotate; Home resets.';
+        element.setAttribute('aria-roledescription', 'interactive 3D view');
+        element.setAttribute('aria-label', `${image.alt} Drag or use arrow keys to rotate. Scroll or pinch to zoom. Home resets. Enter opens the rendered image.`);
+        const view = {role, element, image, canvas, scene, camera, framing: model.views[role][this.kind]};
+        this.views.push(view); this.bind(view);
+      }
+      this.controls = document.createElement('div'); this.controls.className = 'interactive-3d-controls';
+      const hint = document.createElement('span'); hint.textContent = '3D · Drag to rotate';
+      const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Reset view';
+      reset.addEventListener('click', () => {this.interact(); this.state = {yaw: 0, pitch: 0, zoom: 1}; this.schedule();}, {signal: this.abort.signal});
+      this.controls.append(hint, reset); this.root.append(this.controls);
+      this.root.dataset.interactive3d = 'ready'; this.schedule();
+    } catch (error) {
+      if (!this.disposed) {this.root.dataset.interactive3d = 'unavailable'; console.warn('Interactive shape fallback:', error.message);}
+      // Existing images and their enlargement links remain usable if WebGL/assets fail.
+    }
+  }
+  interact() {
+    this.root.dispatchEvent(new CustomEvent('gtm-3d-interaction', {bubbles: true}));
+  }
+  bind(view) {
+    const el = view.element, signal = this.abort.signal, pointers = new Map();
+    let last, pinch, moved = false;
+    const distance = () => {const p = [...pointers.values()]; return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);};
+    el.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      this.interact(); moved = false;
+      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY}); last = {x: event.clientX, y: event.clientY};
+      if (pointers.size === 2) pinch = {distance: distance(), zoom: this.state.zoom};
+      el.setPointerCapture(event.pointerId); el.classList.add('is-dragging');
+    }, {signal});
+    el.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId)) return;
+      const x = event.clientX, y = event.clientY;
+      pointers.set(event.pointerId, {x, y});
+      if (pointers.size === 2 && pinch) {this.state.zoom = clamp(pinch.zoom * distance() / Math.max(1, pinch.distance), .5, 4); moved = true;}
+      else {
+        const dx = x - last.x, dy = y - last.y;
+        if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
+        this.state.yaw -= dx / Math.max(150, el.clientWidth) * Math.PI;
+        this.state.pitch += dy / Math.max(150, el.clientHeight) * Math.PI;
+        this.state.pitch = clamp(this.state.pitch, -1.3, 1.3);
+      }
+      last = {x, y}; this.schedule(); event.preventDefault();
+    }, {signal});
+    const end = event => {
+      pointers.delete(event.pointerId); pinch = null;
+      if (pointers.size) last = [...pointers.values()][0];
+      if (!pointers.size) el.classList.remove('is-dragging');
+    };
+    el.addEventListener('pointerup', end, {signal}); el.addEventListener('pointercancel', end, {signal});
+    el.addEventListener('click', event => {
+      if (moved || (this.kind === 'video' && event.detail !== 0)) {event.preventDefault(); event.stopImmediatePropagation();}
+      moved = false;
+    }, {capture: true, signal});
+    el.addEventListener('dragstart', event => event.preventDefault(), {signal});
+    el.addEventListener('wheel', event => {
+      event.preventDefault(); this.interact(); this.state.zoom = clamp(this.state.zoom * Math.exp(-event.deltaY * .0015), .5, 4); this.schedule();
+    }, {passive: false, signal});
+    el.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(event.key)) return;
+      event.preventDefault(); this.interact();
+      if (event.key === 'Home') this.state = {yaw: 0, pitch: 0, zoom: 1};
+      if (event.key === 'ArrowLeft') this.state.yaw -= .12;
+      if (event.key === 'ArrowRight') this.state.yaw += .12;
+      if (event.key === 'ArrowUp') this.state.pitch = clamp(this.state.pitch + .12, -1.3, 1.3);
+      if (event.key === 'ArrowDown') this.state.pitch = clamp(this.state.pitch - .12, -1.3, 1.3);
+      if (event.key === '+' || event.key === '=') this.state.zoom = clamp(this.state.zoom * 1.15, .5, 4);
+      if (event.key === '-') this.state.zoom = clamp(this.state.zoom / 1.15, .5, 4);
+      this.schedule();
+    }, {signal});
+  }
+  schedule() {
+    if (this.frame || this.disposed || !this.visible || !this.views.length || document.hidden) return;
+    this.frame = requestAnimationFrame(() => {this.frame = 0; this.draw();});
+  }
+  draw() {
+    if (this.disposed || !this.root.isConnected) return;
+    const r = getRenderer(), baseEye = this.model.eye;
+    const az = Math.atan2(baseEye[1], baseEye[0]) + this.state.yaw;
+    const elevation = clamp(Math.asin(baseEye[2]) + this.state.pitch, -1.45, 1.45);
+    const eye = new THREE.Vector3(Math.cos(az) * Math.cos(elevation), Math.sin(az) * Math.cos(elevation), Math.sin(elevation));
+    for (const view of this.views) {
+      const size = Math.max(1, Math.min(1000, Math.round(view.image.getBoundingClientRect().width * Math.max(1.5, Math.min(devicePixelRatio, 2)))));
+      const {camera, framing} = view, half = framing.ortho / (2 * this.state.zoom);
+      camera.left = -half; camera.right = half; camera.top = half; camera.bottom = -half;
+      const focal = new THREE.Vector3(...framing.focal);
+      camera.position.copy(focal).addScaledVector(eye, 7); camera.lookAt(focal); camera.updateProjectionMatrix();
+      r.setSize(size, size, false); r.render(view.scene, camera);
+      if (view.canvas.width !== size) {view.canvas.width = size; view.canvas.height = size;}
+      view.canvas.getContext('2d', {alpha: false}).drawImage(r.domElement, 0, 0);
+      view.image.style.opacity = '0';
+    }
+    this.root.dataset.viewYaw = this.state.yaw.toFixed(5); this.root.dataset.viewZoom = this.state.zoom.toFixed(5);
+  }
+  dispose() {
+    this.disposed = true; this.abort.abort(); this.observer.disconnect(); this.resize.disconnect(); cancelAnimationFrame(this.frame);
+    for (const view of this.views) {
+      view.scene.traverse(object => {object.geometry?.dispose(); object.material?.dispose();});
+      view.canvas.remove(); view.image.style.opacity = ''; view.element.classList.remove('interactive-3d-panel');
+    }
+    Object.values(this.textures || {}).forEach(texture => texture.dispose()); this.controls?.remove();
+  }
+}
+
+function scan() {
+  for (const [root, controller] of controllers) if (!root.isConnected) {controller.dispose(); controllers.delete(root);}
+  for (const root of document.querySelectorAll('.example-slide:not(.example-slide-outgoing), .comparison-slide:not(.comparison-outgoing)')) {
+    if (controllers.has(root)) continue;
+    const kind = root.classList.contains('example-slide') ? 'video' : 'comparison';
+    const pair = root.parentElement.dataset.pair, id = config[kind][pair];
+    if (id) controllers.set(root, new ShapeRow(root, id, kind));
+  }
+}
+try {
+  const response = await fetch('assets/interactive/pilot.json?v=20261205'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
+  document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
+  window.GTM_3D = {status: () => [...controllers.values()].map(c => ({id:c.id, kind:c.kind, ready:c.root.dataset.interactive3d, views:c.views.length, ...c.state}))};
+} catch (error) {console.warn('Interactive shape fallback:', error.message);}

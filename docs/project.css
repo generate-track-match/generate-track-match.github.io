@@ -59,6 +59,14 @@ h1 span { color: var(--accent); }
 .correspondence-example { position: relative; }
 .example-slide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); }
 .example-slide-outgoing { position: absolute; inset: 0; }
+.interactive-3d-panel { position: relative; touch-action: none; cursor: grab; }
+.comparison-enlarge.interactive-3d-panel { cursor: grab; }
+.interactive-3d-panel.is-dragging { cursor: grabbing; }
+.interactive-shape-canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.comparison-panel .interactive-shape-canvas { width: 180%; max-width: none; margin-left: -40%; }
+#comparison-row[data-benchmark="smal_r-surface"] .interactive-shape-canvas { width: 100%; margin-left: 0; }
+.interactive-3d-controls { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.interactive-3d-controls button { border: 0; border-bottom: 1px solid #bcc6c9; border-radius: 0; padding: 2px 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .comparison-controls { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .comparison-controls > span { font-size: 14px; color: var(--muted); }
 .comparison-viewport { overflow: hidden; }
