@@ -489,6 +489,42 @@ window.GTM_DATA = {
       "label": "DT4D inter-class",
       "pairs": [
         {
+          "id": "surface_dt4d_r_inter_c317_p00",
+          "name": "mannequin/StandingCoverTurn007 → crypto/StandingReactLargeFromLeft001",
+          "shortId": "",
+          "single": "assets/videos/surface_dt4d_r_inter_c317_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_dt4d_r_inter_c317_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_dt4d_r_inter_c317_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_dt4d_r_inter_c317_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_dt4d_r_inter_c948_p00",
+          "name": "crypto/StandingReactLargeFromLeft016 → prisoner/Falling257",
+          "shortId": "",
+          "single": "assets/videos/surface_dt4d_r_inter_c948_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_dt4d_r_inter_c948_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_dt4d_r_inter_c948_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_dt4d_r_inter_c948_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_dt4d_r_inter_c817_p00",
+          "name": "crypto/StandingReactLargeFromLeft010 → ninja/BrooklynUprock140",
+          "shortId": "",
+          "single": "assets/videos/surface_dt4d_r_inter_c817_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_dt4d_r_inter_c817_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_dt4d_r_inter_c817_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_dt4d_r_inter_c817_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_dt4d_r_inter_c1063_p00",
+          "name": "crypto/Standing2HMagicAttack01058 → skeletonzombie/GoalkeeperScoop061",
+          "shortId": "",
+          "single": "assets/videos/surface_dt4d_r_inter_c1063_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_dt4d_r_inter_c1063_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_dt4d_r_inter_c1063_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_dt4d_r_inter_c1063_p00/target-soft-shadow.svg"
+        },
+        {
           "id": "surface_dt4d_r_inter_c308_p00",
           "name": "drake/InvertedDoubleKickToKipUp244 → crypto/StandingReactLargeFromLeft001",
           "shortId": "",
