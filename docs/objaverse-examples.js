@@ -118,7 +118,7 @@
         if (current === video && visible && !document.hidden && !current.ended) manuallyPaused = true;
       });
       current.addEventListener('play', () => {
-        if (current === video) {
+        if (current === video && !current.paused) {
           manuallyPaused = false;
           preloadNextPair();
         }
