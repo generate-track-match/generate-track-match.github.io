@@ -113,7 +113,7 @@
       video.dataset.src = pair.single;
       video.width = 1248;
       video.height = 1248;
-      video.setAttribute('aria-label', `${pair.name}: single-view generated video with tracked points`);
+      video.setAttribute('aria-label', `${pair.name}: ${group.videoDescription || 'single-view generated video with tracked points'}`);
       const current = video;
       current.addEventListener('pause', () => {
         if (current === video && visible && !document.hidden && !current.ended) manuallyPaused = true;
@@ -135,7 +135,7 @@
         }
       });
       media.append(current);
-      center.append(node('figcaption', '', 'Video + tracking'), media);
+      center.append(node('figcaption', '', group.videoLabel || 'Video + tracking'), media);
       const slide = node('div', 'example-slide');
       slide.append(coloredShape(pair, 'source'), center, coloredShape(pair, 'target'));
       updateButtons();

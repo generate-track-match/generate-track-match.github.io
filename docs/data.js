@@ -1275,6 +1275,50 @@ window.GTM_DATA = {
           "targetImage": "assets/video-correspondences/triplets_51_110__92_parrot_swing__A/target-soft-shadow.svg"
         }
       ]
+    },
+    {
+      "id": "failure-cases",
+      "label": "Failure cases",
+      "pairs": [
+        {
+          "id": "surface_dt4d_r_inter_c360_p00",
+          "name": "DT4D inter-class",
+          "shortId": "",
+          "single": "assets/failures/surface_dt4d_r_inter_c360_p00/single.mp4",
+          "singlePoster": "assets/failures/surface_dt4d_r_inter_c360_p00/single-first-frame.webp",
+          "sourceImage": "assets/failures/surface_dt4d_r_inter_c360_p00/source-soft-shadow.svg",
+          "targetImage": "assets/failures/surface_dt4d_r_inter_c360_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "pointcloud_scape_r_c032_p04",
+          "name": "SCAPE point clouds",
+          "shortId": "",
+          "single": "assets/failures/pointcloud_scape_r_c032_p04/single.mp4",
+          "singlePoster": "assets/failures/pointcloud_scape_r_c032_p04/single-first-frame.webp",
+          "sourceImage": "assets/failures/pointcloud_scape_r_c032_p04/source-soft-shadow.svg",
+          "targetImage": "assets/failures/pointcloud_scape_r_c032_p04/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_smal_r_c036_p01",
+          "name": "SMAL",
+          "shortId": "",
+          "single": "assets/failures/surface_smal_r_c036_p01/single.mp4",
+          "singlePoster": "assets/failures/surface_smal_r_c036_p01/single-first-frame.webp",
+          "sourceImage": "assets/failures/surface_smal_r_c036_p01/source-soft-shadow.svg",
+          "targetImage": "assets/failures/surface_smal_r_c036_p01/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_shrec19_r_c031_p04",
+          "name": "SHREC19",
+          "shortId": "",
+          "single": "assets/failures/surface_shrec19_r_c031_p04/single.mp4",
+          "singlePoster": "assets/failures/surface_shrec19_r_c031_p04/single-first-frame.webp",
+          "sourceImage": "assets/failures/surface_shrec19_r_c031_p04/source-soft-shadow.svg",
+          "targetImage": "assets/failures/surface_shrec19_r_c031_p04/target-soft-shadow.svg"
+        }
+      ],
+      "videoLabel": "Generated video",
+      "videoDescription": "single-view generated video"
     }
   ]
 };
