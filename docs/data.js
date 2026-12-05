@@ -624,6 +624,60 @@ window.GTM_DATA = {
       "label": "TOPKIDS",
       "pairs": [
         {
+          "id": "surface_topkids_c001_p00",
+          "name": "kid02 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c001_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c001_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c001_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c001_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_topkids_c003_p05",
+          "name": "kid23 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c003_p05/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c003_p05/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c003_p05/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c003_p05/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_topkids_c001_p03",
+          "name": "kid05 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c001_p03/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c001_p03/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c001_p03/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c001_p03/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_topkids_c002_p00",
+          "name": "kid10 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c002_p00/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c002_p00/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c002_p00/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c002_p00/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_topkids_c001_p02",
+          "name": "kid04 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c001_p02/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c001_p02/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c001_p02/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c001_p02/target-soft-shadow.svg"
+        },
+        {
+          "id": "surface_topkids_c003_p07",
+          "name": "kid25 → kid00",
+          "shortId": "",
+          "single": "assets/videos/surface_topkids_c003_p07/single.mp4",
+          "singlePoster": "assets/videos/surface_topkids_c003_p07/single.webp",
+          "sourceImage": "assets/video-correspondences/surface_topkids_c003_p07/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/surface_topkids_c003_p07/target-soft-shadow.svg"
+        },
+        {
           "id": "surface_topkids_c001_p06",
           "name": "kid08 → kid00",
           "shortId": "",
