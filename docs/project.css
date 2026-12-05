@@ -71,6 +71,8 @@ h1 span { color: var(--accent); }
 .comparison-reference { font-size: 11px; text-underline-offset: 3px; color: var(--accent); }
 .comparison-enlarge { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .comparison-panel img { width: 180%; max-width: none; margin-left: -40%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+#comparison-row[data-benchmark="smal_r-surface"] .comparison-slide { padding-inline: 0; column-gap: 12px; }
+#comparison-row[data-benchmark="smal_r-surface"] .comparison-panel img { width: 100%; margin-left: 0; }
 .comparison-timer { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 14px; }
 .comparison-timer > span { min-width: 70px; }
 .comparison-timer progress { width: 100px; height: 4px; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: var(--line); }
