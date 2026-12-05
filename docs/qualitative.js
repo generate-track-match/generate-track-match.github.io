@@ -27,8 +27,8 @@
     image.sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1400px) calc(100vw - 64px), 1336px';
     for (const id of ['#qualitative-full', '#qualitative-image-link']) $(id).href = sheet.full;
     $('#qualitative-image-link').setAttribute('aria-label', `Open ${group.label} comparison sheet ${pageIndex + 1} at full resolution`);
-    $('#qualitative-previous').disabled = pageIndex === 0;
-    $('#qualitative-next').disabled = pageIndex === group.pages.length - 1;
+    $('#qualitative-previous').disabled = false;
+    $('#qualitative-next').disabled = false;
   }
   function updateURL() {
     const url = new URL(location.href);
@@ -43,7 +43,7 @@
     $('#qualitative-benchmarks').append(button);
   }
   selector.addEventListener('change', () => {pageIndex = Number(selector.value); render(); updateURL();});
-  $('#qualitative-previous').addEventListener('click', () => {if (pageIndex > 0) {pageIndex--; render(); updateURL();}});
-  $('#qualitative-next').addEventListener('click', () => {if (pageIndex < group.pages.length - 1) {pageIndex++; render(); updateURL();}});
+  $('#qualitative-previous').addEventListener('click', () => {pageIndex = (pageIndex - 1 + group.pages.length) % group.pages.length; render(); updateURL();});
+  $('#qualitative-next').addEventListener('click', () => {pageIndex = (pageIndex + 1) % group.pages.length; render(); updateURL();});
   render();
 })();

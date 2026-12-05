@@ -34,19 +34,18 @@
         if (!video.getAttribute('src')) video.src = video.dataset.src;
         if (!manuallyPaused) {
           if (video.ended) {
-            move(1, true);
+            move(1);
           } else video.play().catch(() => {});
         }
       } else video.pause();
     }
     function updateButtons() {
-      previous.disabled = transitioning || index === 0;
-      next.disabled = transitioning || index === pairs.length - 1;
+      previous.disabled = transitioning;
+      next.disabled = transitioning;
     }
-    function move(direction, wrap = false) {
+    function move(direction) {
       if (transitioning) return;
-      const target = wrap ? (index + direction + pairs.length) % pairs.length : index + direction;
-      if (target < 0 || target >= pairs.length) return;
+      const target = (index + direction + pairs.length) % pairs.length;
       index = target;
       render(true, direction);
     }

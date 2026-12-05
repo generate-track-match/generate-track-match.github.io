@@ -1326,13 +1326,13 @@ window.GTM_DATA = {
           "targetImage": "assets/failures/surface_scape_r_c049_p01/target-soft-shadow.svg"
         },
         {
-          "id": "C1155",
-          "name": "Objaverse-AniMatch (Hexapod Robot)",
+          "id": "C363",
+          "name": "Objaverse-AniMatch (Abstract shape)",
           "shortId": "",
-          "single": "assets/failures/C1155/single.mp4",
-          "singlePoster": "assets/failures/C1155/single-first-frame.webp",
-          "sourceImage": "assets/failures/C1155/source-soft-shadow.svg",
-          "targetImage": "assets/failures/C1155/target-soft-shadow.svg"
+          "single": "assets/failures/C363/single.mp4",
+          "singlePoster": "assets/failures/C363/single-first-frame.webp",
+          "sourceImage": "assets/failures/C363/source-soft-shadow.svg",
+          "targetImage": "assets/failures/C363/target-soft-shadow.svg"
         }
       ],
       "videoLabel": "Generated video",
