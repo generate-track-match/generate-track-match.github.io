@@ -9,6 +9,9 @@ let renderer;
 let config;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const linear = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+// Vertex bakes can be fully occluded at intersections even when adjoining faces
+// are visible. Retain ambient fill so these samples cannot erase the XYZ colors.
+const minimumIllumination = .35;
 function getRenderer() {
   if (!renderer) {
     renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
@@ -102,7 +105,7 @@ class ShapeRow {
         const colors = new Float32Array(positions.length);
         for (let i = 0; i < positions.length / 3; i++) {
           const original = Math.floor(i / spec.repeat) * 3;
-          for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * lighting[i * 3 + j];
+          for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * Math.max(minimumIllumination, lighting[i * 3 + j]);
         }
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', attributes[geometryRole].position);

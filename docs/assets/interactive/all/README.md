@@ -14,6 +14,9 @@ the manifest's byte offsets and lengths. Model binaries contain the original
 sRGB vertex colors. Geometry binaries contain positions, indices, diffuse
 illumination, and original point positions. The viewer converts colors to linear
 space before multiplying by the baked illumination.
+The viewer applies a minimum illumination of 0.35 to retain readable colors at
+mesh intersections where vertex lighting samples can be completely occluded.
+This affects shape shading only; the ground shadow textures are unchanged.
 
 Illumination and ground shadows use the original Blender Cycles studio setup:
 white world at strength 0.65, a 500 W disk light of size 2.5 at (-1.5, -2, 8),
