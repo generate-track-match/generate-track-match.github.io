@@ -1326,13 +1326,13 @@ window.GTM_DATA = {
           "targetImage": "assets/failures/surface_scape_r_c049_p01/target-soft-shadow.svg"
         },
         {
-          "id": "surface_topkids_c002_p05",
-          "name": "TOPKIDS",
+          "id": "triplets_earlier__29_dog_bone__B",
+          "name": "Multi-shape interactions (Dog and bone)",
           "shortId": "",
-          "single": "assets/failures/surface_topkids_c002_p05/single.mp4",
-          "singlePoster": "assets/failures/surface_topkids_c002_p05/single-first-frame.webp",
-          "sourceImage": "assets/failures/surface_topkids_c002_p05/source-soft-shadow.svg",
-          "targetImage": "assets/failures/surface_topkids_c002_p05/target-soft-shadow.svg"
+          "single": "assets/failures/triplets_earlier__29_dog_bone__B/single.mp4",
+          "singlePoster": "assets/failures/triplets_earlier__29_dog_bone__B/single-first-frame.webp",
+          "sourceImage": "assets/failures/triplets_earlier__29_dog_bone__B/source-soft-shadow.svg",
+          "targetImage": "assets/failures/triplets_earlier__29_dog_bone__B/target-soft-shadow.svg"
         }
       ],
       "videoLabel": "Generated video",
