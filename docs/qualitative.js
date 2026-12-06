@@ -48,7 +48,7 @@
     $('#comparison-progress').value = elapsed / duration;
   }
   function preloadNext() {
-    preloaded = group.pairs[(index + 1) % group.pairs.length].images.map(src => {
+    preloaded = group.pairs[(index + 1) % group.pairs.length].images.filter(Boolean).map(src => {
       const image = new Image(); image.src = src; return image;
     });
   }
@@ -71,7 +71,14 @@
         citation.setAttribute('aria-label', `${authors}. ${title}. Open paper`);
         caption.append(citation);
       }
+      if (!pair.images[column]) {
+        const unavailable = node('div', 'comparison-unavailable', 'Not supported');
+        unavailable.title = pair.unavailable?.[column] || 'No result available';
+        figure.append(caption, unavailable); slide.append(figure);
+        return;
+      }
       const link = node('button', 'comparison-enlarge');
+      link.dataset.column = column;
       link.type = 'button';
       link.setAttribute('aria-label', `Enlarge ${pair.name}: ${label}`);
       link.setAttribute('aria-haspopup', 'dialog');
@@ -87,6 +94,29 @@
     await Promise.allSettled(images.map(image => image.decode()));
     const old = host.firstElementChild;
     $('#qualitative-benchmark-title').textContent = group.label;
+    let details = $('#comparison-evaluation');
+    if (!details) {
+      details = node('details', 'comparison-evaluation'); details.id = 'comparison-evaluation';
+      $('#comparison-viewport').after(details);
+    }
+    details.hidden = !group.evaluation;
+    if (details.dataset.group !== group.id) {
+      details.replaceChildren(); details.open = false; details.dataset.group = group.id;
+      if (group.evaluation) {
+        const data = group.evaluation;
+        details.append(node('summary', '', 'Errors on these 15 pairs'), node('p', '', data.description));
+        const table = node('table'), head = node('thead'), header = node('tr');
+        ['Method', 'All 15 pairs', '13 animal pairs'].forEach(text => {const th = node('th', '', text); th.scope = 'col'; header.append(th);});
+        head.append(header); table.append(head);
+        const body = node('tbody');
+        const labels = {ulrssm:'ULRSSM', diff3f:'Diff3F', diffumatch:'DiffuMatch', sgmatch:'SGMatch', gamma:'GAMMA', GTM:'GTM (ours)'};
+        data.rows.forEach(row => {
+          const tr = node('tr'), label = node('th', '', labels[row.method] || row.method); label.scope = 'row'; tr.append(label);
+          [row.all15, row.common13].forEach(value => tr.append(node('td', '', value == null ? 'N/A' : value.toFixed(2)))); body.append(tr);
+        });
+        table.append(body); details.append(table, node('p', '', data.note));
+      }
+    }
     $('#comparison-pair-name').textContent = pair.name;
     $('#qualitative-count').textContent = `${index + 1} / ${group.pairs.length}`;
     host.dataset.pair = pair.id;

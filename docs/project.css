@@ -84,6 +84,12 @@ html[data-shape-preview="loading"] :is(.example-slide, .comparison-slide):not([d
 .comparison-panel a { display: block; }
 .comparison-reference { font-size: 11px; text-underline-offset: 3px; color: var(--accent); }
 .comparison-enlarge { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.comparison-unavailable { aspect-ratio: 1; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; }
+.comparison-evaluation { margin: 24px auto 0; max-width: 680px; color: var(--muted); font-size: 14px; }
+.comparison-evaluation summary { cursor: pointer; text-align: center; }
+.comparison-evaluation table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.comparison-evaluation th, .comparison-evaluation td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+.comparison-evaluation th:first-child { text-align: left; }
 .comparison-panel img { width: 180%; max-width: none; margin-left: -40%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
 #comparison-row[data-benchmark="smal_r-surface"] .comparison-slide { padding-inline: 0; column-gap: 12px; }
 #comparison-row[data-benchmark="smal_r-surface"] .comparison-panel img { width: 100%; margin-left: 0; }

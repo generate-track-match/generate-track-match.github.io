@@ -117,7 +117,7 @@ class ShapeRow {
       getRenderer(); this.model = model;
       const panels = this.kind === 'video'
         ? [['ours', this.root.querySelector('.example-source .example-media')], ['target', this.root.querySelector('.example-target .example-media')]]
-        : [...this.root.querySelectorAll('.comparison-enlarge')].map((el, i) => [this.route.roles[i], el]);
+        : [...this.root.querySelectorAll('.comparison-enlarge')].map((el, i) => [this.route.roles[Number(el.dataset.column ?? i)], el]);
       const attributes = Object.fromEntries(['source', 'target'].map(role => [role, {
         position: new THREE.BufferAttribute(arrays[role + '_positions'], 3),
         index: new THREE.BufferAttribute(arrays[role + '_indices'], 1),
@@ -307,7 +307,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/realtime/manifest.json?v=20261206-add20'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/realtime/manifest.json?v=20261206-shrec-baselines'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});

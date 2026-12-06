@@ -1237,12 +1237,15 @@ window.GTM_QUALITATIVE = {
     {
       "id": "shrec07-surface",
       "label": "SHREC07",
-      "count": 5,
+      "count": 15,
       "columns": [
         "Target",
         "Ours",
-        "Ours + Spec.-ICP",
-        "Ours + ZoomOut"
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
       ],
       "pairs": [
         {
@@ -1251,9 +1254,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c077_p01",
@@ -1261,9 +1268,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c030_p01",
@@ -1271,9 +1282,15 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/sgmatch.webp",
+            null
+          ],
+          "unavailable": {
+            "6": "Unsupported for chairs and tables"
+          }
         },
         {
           "id": "shrec07_a10_c057_p03",
@@ -1281,9 +1298,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c021_p01",
@@ -1291,9 +1312,15 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/sgmatch.webp",
+            null
+          ],
+          "unavailable": {
+            "6": "Unsupported for chairs and tables"
+          }
         },
         {
           "id": "shrec07_a10_c078_p06",
@@ -1301,9 +1328,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c077_p02",
@@ -1311,9 +1342,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c079_p00",
@@ -1321,9 +1356,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c079_p02",
@@ -1331,9 +1370,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c078_p01",
@@ -1341,9 +1384,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c077_p04",
@@ -1351,9 +1398,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c078_p05",
@@ -1361,9 +1412,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c078_p02",
@@ -1371,9 +1426,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c078_p07",
@@ -1381,9 +1440,13 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/gamma.webp"
+          ],
+          "unavailable": {}
         },
         {
           "id": "shrec07_a10_c077_p06",
@@ -1391,11 +1454,51 @@ window.GTM_QUALITATIVE = {
           "images": [
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/target.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/spec_icp.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/zoomout.webp"
-          ]
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/gamma.webp"
+          ],
+          "unavailable": {}
         }
-      ]
+      ],
+      "evaluation": {
+        "description": "Mean geodesic error × 100 on sparse semantic landmarks, after normalizing the target to unit area, averaged equally over pairs. Lower is better. These are 15 selected examples, not the full SHREC07 benchmark.",
+        "note": "GTM uses six seeds. GAMMA supports the 13 animal pairs; its fitting loss masks missing target joints to avoid NaNs. The chair and table pairs are unsupported.",
+        "rows": [
+          {
+            "method": "ulrssm",
+            "all15": 26.428867593654605,
+            "common13": 22.382753782198975
+          },
+          {
+            "method": "diff3f",
+            "all15": 21.78178783742365,
+            "common13": 18.21109196871111
+          },
+          {
+            "method": "diffumatch",
+            "all15": 27.933771776402267,
+            "common13": 29.690123302733145
+          },
+          {
+            "method": "sgmatch",
+            "all15": 16.642849756022876,
+            "common13": 12.92936981691287
+          },
+          {
+            "method": "gamma",
+            "all15": null,
+            "common13": 28.554683962345116
+          },
+          {
+            "method": "GTM",
+            "all15": 4.273349889237864,
+            "common13": 4.5307345877851315
+          }
+        ]
+      }
     }
   ]
 };

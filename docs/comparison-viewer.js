@@ -63,7 +63,7 @@
       if (dialog.open) return;
       pair = currentPair; columns = currentColumns; opener = document.activeElement;
       $('#comparison-viewer-title').textContent = pair.name;
-      select.replaceChildren(...columns.map((label, i) => new Option(label, i)));
+      select.replaceChildren(...columns.flatMap((label, i) => pair.images[i] ? [new Option(label, i)] : []));
       select.value = column;
       priorOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
