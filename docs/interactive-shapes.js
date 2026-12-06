@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three-0.187.0/three.module.min.js';
+import {shapeCenter} from './shape-center.js';
 
 // One WebGL context serves the visible panels. Idle panels retain their last frame.
 // Surface textures bake the original XYZ colors and Cycles shading together.
@@ -49,21 +50,23 @@ async function loadBinary(model) {
 async function loadModel(id) {
   return cached(payloads, id, 2, async () => {
     const model = config.models[id];
-    const arrays = model.binary ? await loadBinary(model) : {}, shadows = {};
+    const arrays = model.binary ? await loadBinary(model) : {}, shadows = {}, centers = {};
     await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
       const data = await cached(geometries, geometry.id, 6, async () => {
         const arrays = await loadBinary(geometry);
         const image = new Image(); image.src = geometry.shadow; await image.decode();
-        return {arrays, image};
+        const center = shapeCenter(arrays.positions, arrays.indices, model.modality === 'pointcloud');
+        return {arrays, image, center};
       });
       for (const [name, array] of Object.entries(data.arrays)) arrays[role + '_' + name] = array;
       shadows[role] = data.image;
+      centers[role] = data.center;
     }));
     const appearances = {};
     await Promise.all(Object.entries(model.appearance || {}).map(async ([role, spec]) => {
       const image = new Image(); image.src = spec.texture; await image.decode(); appearances[role] = image;
     }));
-    return {model, arrays, shadows, appearances};
+    return {model, arrays, shadows, appearances, centers};
   });
 }
 
@@ -86,7 +89,7 @@ class ShapeRow {
     if (this.loading || this.loaded || this.disposed) return;
     this.loading = true;
     try {
-      const {model, arrays, shadows, appearances} = await loadModel(this.id);
+      const {model, arrays, shadows, appearances, centers} = await loadModel(this.id);
       if (this.disposed || !this.visible || !this.root.isConnected) return;
       getRenderer(); this.model = model; this.textures = {};
       for (const [role, image] of Object.entries(shadows)) {
@@ -140,6 +143,10 @@ class ShapeRow {
         const floor = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize, spec.shadowSize), new THREE.MeshBasicMaterial({map: this.textures[geometryRole]}));
         floor.position.z = spec.ground; scene.add(floor);
         const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 100); camera.up.set(0, 0, 1);
+        const pivot = new THREE.Vector3(...centers[geometryRole]);
+        const framing = this.route.views[role];
+        camera.position.set(...model.eye); camera.lookAt(0, 0, 0);
+        const framingOffset = new THREE.Vector3(...framing.focal).sub(pivot).applyQuaternion(camera.quaternion.clone().invert());
         const image = element.querySelector('img');
         const previous = this.views.find(v => v.role === role);
         const canvas = previous?.canvas || document.createElement('canvas'); canvas.className = 'interactive-shape-canvas'; canvas.setAttribute('aria-hidden', 'true');
@@ -147,7 +154,7 @@ class ShapeRow {
         element.title = 'Drag to rotate. Scroll or pinch to zoom. Arrow keys rotate; Home resets.';
         element.setAttribute('aria-roledescription', 'interactive 3D view');
         element.setAttribute('aria-label', `${image.alt} Drag or use arrow keys to rotate. Scroll or pinch to zoom. Home resets. Enter opens the rendered image.`);
-        const view = {role, element, image, canvas, scene, camera, framing: this.route.views[role]};
+        const view = {role, element, image, canvas, scene, camera, framing, pivot, framingOffset};
         if (previous) Object.assign(previous, view, {signature: null});
         else {this.views.push(view); this.bind(view);}
       }
@@ -237,7 +244,14 @@ class ShapeRow {
       if (view.signature === signature) continue;
       const {camera, framing} = view, half = framing.ortho / (2 * this.state.zoom);
       camera.left = -half; camera.right = half; camera.top = half; camera.bottom = -half;
+      // Orbit each shape's own center while preserving its initial screen position.
+      // Rotating the framing offset with the camera prevents off-center shapes
+      // from travelling around the old image-framing point during a drag.
       const focal = new THREE.Vector3(...framing.focal);
+      if (this.state.yaw !== 0 || this.state.pitch !== 0) {
+        camera.position.copy(eye); camera.lookAt(0, 0, 0);
+        focal.copy(view.framingOffset).applyQuaternion(camera.quaternion).add(view.pivot);
+      }
       camera.position.copy(focal).addScaledVector(eye, 7); camera.lookAt(focal); camera.updateProjectionMatrix();
       r.setSize(size, size, false); r.render(view.scene, camera);
       if (view.canvas.width !== size) {view.canvas.width = size; view.canvas.height = size;}
@@ -293,5 +307,10 @@ try {
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
-  window.GTM_3D = {cache: () => ({models:payloads.size, shapes:geometries.size}), graphics: () => ({...renderer?.info.memory}), status: () => [...controllers.values()].map(c => ({id:c.id, pair:c.root.parentElement?.dataset.pair, kind:c.kind, ready:c.root.dataset.interactive3d, loaded:!!c.loaded, views:c.views.length, ...c.state}))};
+  window.GTM_3D = {
+    cache: () => ({models:payloads.size, shapes:geometries.size}),
+    graphics: () => ({...renderer?.info.memory}),
+    orbits: () => [...controllers.values()].filter(c => c.loaded).map(c => ({pair:c.root.parentElement?.dataset.pair, kind:c.kind, views:c.views.map(v => ({role:v.role, center:v.pivot.toArray(), projectedCenter:v.pivot.clone().project(v.camera).toArray()}))})),
+    status: () => [...controllers.values()].map(c => ({id:c.id, pair:c.root.parentElement?.dataset.pair, kind:c.kind, ready:c.root.dataset.interactive3d, loaded:!!c.loaded, views:c.views.length, ...c.state}))
+  };
 } catch (error) {console.warn('Interactive shape fallback:', error.message);}
