@@ -174,21 +174,22 @@ class ShapeRow {
             if (fallback && coverageTexture) {
               shader.uniforms.bakeCoverage = {value: coverageTexture};
               shader.uniforms.bakeScale = {value: scale};
+              shader.uniforms.bakeRecoverBlack = {value: spec.uvLayout === 'verified-nonoverlapping' ? 0 : 1};
               shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bakeFallback;\nvarying vec3 vBakeFallback;')
                 .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBakeFallback = bakeFallback;');
-              shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bakeCoverage;\nuniform float bakeScale;\nvarying vec3 vBakeFallback;')
+              shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bakeCoverage;\nuniform float bakeScale;\nuniform float bakeRecoverBlack;\nvarying vec3 vBakeFallback;')
                 .replace('diffuseColor *= sampledDiffuseColor;', `
                   float coverage = texture2D(bakeCoverage, vMapUv).r;
                   vec3 fallbackColor = vBakeFallback / bakeScale;
                   float bakedLight = max(sampledDiffuseColor.r, max(sampledDiffuseColor.g, sampledDiffuseColor.b)) * bakeScale;
-                  float unresolved = 1.0 - smoothstep(0.0005, 0.003, bakedLight);
+                  float unresolved = bakeRecoverBlack * (1.0 - smoothstep(0.0005, 0.003, bakedLight));
                   sampledDiffuseColor.rgb += (1.0 - coverage) * fallbackColor;
                   sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, fallbackColor, unresolved);
                   diffuseColor *= sampledDiffuseColor;
                 `);
             }
           };
-          material.customProgramCacheKey = () => fallback && coverageTexture ? 'cycles-two-sided-coverage-v3' : 'cycles-two-sided-atlas-v1';
+          material.customProgramCacheKey = () => fallback && coverageTexture ? 'cycles-two-sided-coverage-v4' : 'cycles-two-sided-atlas-v1';
         }
         const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
         scene.add(new THREE.Mesh(geometry, material));
@@ -355,7 +356,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-surface-coverage'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-verified-uv'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
