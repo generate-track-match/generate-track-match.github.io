@@ -62,7 +62,8 @@ h1 span { color: var(--accent); }
 .interactive-3d-panel { position: relative; touch-action: none; cursor: grab; }
 .comparison-enlarge.interactive-3d-panel { cursor: grab; }
 .interactive-3d-panel.is-dragging { cursor: grabbing; }
-.interactive-shape-canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.interactive-shape-canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; opacity: 0; transition: opacity 180ms ease; }
+@media (prefers-reduced-motion: reduce) { .interactive-shape-canvas { transition: none; } }
 .comparison-panel .interactive-shape-canvas { width: 180%; max-width: none; margin-left: -40%; }
 #comparison-row[data-benchmark="smal_r-surface"] .interactive-shape-canvas { width: 100%; margin-left: 0; }
 .interactive-3d-controls { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--muted); font-size: 12px; margin-top: 4px; }

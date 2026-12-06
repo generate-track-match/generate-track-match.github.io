@@ -1,7 +1,8 @@
 import * as THREE from './vendor/three-0.187.0/three.module.min.js';
 
 // One WebGL context serves the visible panels. Idle panels retain their last frame.
-// Original XYZ colors and Cycles diffuse illumination stay attached to the vertices.
+// Surface textures bake the original XYZ colors and Cycles shading together.
+// Point clouds retain their original colored, disconnected glyphs.
 const controllers = new Map();
 const payloads = new Map();
 const geometries = new Map();
@@ -9,8 +10,7 @@ let renderer;
 let config;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const linear = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
-// Vertex bakes can be fully occluded at intersections even when adjoining faces
-// are visible. Retain ambient fill so these samples cannot erase the XYZ colors.
+// Keep tiny point-cloud glyphs readable where their vertex samples are occluded.
 const minimumIllumination = .35;
 function getRenderer() {
   if (!renderer) {
@@ -42,14 +42,14 @@ async function loadBinary(model) {
     if (buffer.byteLength !== model.bytes) throw Error('Incomplete geometry');
     const arrays = {};
     for (const [name, spec] of Object.entries(model.arrays)) {
-      arrays[name] = new (spec.type === 'u32' ? Uint32Array : Float32Array)(buffer, spec.offset, spec.length);
+      arrays[name] = new (spec.type === 'u32' ? Uint32Array : spec.type === 'u16' ? Uint16Array : Float32Array)(buffer, spec.offset, spec.length);
     }
     return arrays;
 }
 async function loadModel(id) {
-  return cached(payloads, id, 3, async () => {
+  return cached(payloads, id, 2, async () => {
     const model = config.models[id];
-    const arrays = await loadBinary(model), shadows = {};
+    const arrays = model.binary ? await loadBinary(model) : {}, shadows = {};
     await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
       const data = await cached(geometries, geometry.id, 6, async () => {
         const arrays = await loadBinary(geometry);
@@ -59,7 +59,11 @@ async function loadModel(id) {
       for (const [name, array] of Object.entries(data.arrays)) arrays[role + '_' + name] = array;
       shadows[role] = data.image;
     }));
-    return {model, arrays, shadows};
+    const appearances = {};
+    await Promise.all(Object.entries(model.appearance || {}).map(async ([role, spec]) => {
+      const image = new Image(); image.src = spec.texture; await image.decode(); appearances[role] = image;
+    }));
+    return {model, arrays, shadows, appearances};
   });
 }
 
@@ -82,19 +86,25 @@ class ShapeRow {
     if (this.loading || this.loaded || this.disposed) return;
     this.loading = true;
     try {
-      const {model, arrays, shadows} = await loadModel(this.id);
+      const {model, arrays, shadows, appearances} = await loadModel(this.id);
       if (this.disposed || !this.visible || !this.root.isConnected) return;
       getRenderer(); this.model = model; this.textures = {};
       for (const [role, image] of Object.entries(shadows)) {
         const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true;
         this.textures[role] = texture;
       }
+      for (const [role, image] of Object.entries(appearances)) {
+        const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace;
+        texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; texture.needsUpdate = true;
+        this.textures[role + '_appearance'] = texture;
+      }
       const panels = this.kind === 'video'
         ? [['ours', this.root.querySelector('.example-source .example-media')], ['target', this.root.querySelector('.example-target .example-media')]]
         : [...this.root.querySelectorAll('.comparison-enlarge')].map((el, i) => [this.route.roles[i], el]);
       const attributes = Object.fromEntries(['source', 'target'].map(role => [role, {
         position: new THREE.BufferAttribute(arrays[role + '_positions'], 3),
-        index: new THREE.BufferAttribute(arrays[role + '_indices'], 1)
+        index: new THREE.BufferAttribute(arrays[role + '_indices'], 1),
+        uv: arrays[role + '_uv'] ? new THREE.BufferAttribute(arrays[role + '_uv'], 2, !!model.geometry[role].arrays.uv.normalized) : null
       }]));
       for (const [role, element] of panels) {
         const geometryRole = role === 'target' ? 'target' : 'source';
@@ -102,16 +112,29 @@ class ShapeRow {
         const positions = arrays[geometryRole + '_positions'];
         const lighting = arrays[geometryRole + '_lighting'];
         const originalColors = arrays[role + '_colors'];
-        const colors = new Float32Array(positions.length);
-        for (let i = 0; i < positions.length / 3; i++) {
-          const original = Math.floor(i / spec.repeat) * 3;
-          for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * Math.max(minimumIllumination, lighting[i * 3 + j]);
-        }
+        const appearance = model.appearance?.[role];
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', attributes[geometryRole].position);
-        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        if (!appearance) {
+          const colors = new Float32Array(positions.length);
+          for (let i = 0; i < positions.length / 3; i++) {
+            const original = Math.floor(i / spec.repeat) * 3;
+            for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * Math.max(minimumIllumination, lighting[i * 3 + j]);
+          }
+          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        }
         geometry.setIndex(attributes[geometryRole].index);
-        const material = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide});
+        const material = new THREE.MeshBasicMaterial({vertexColors: !appearance, side: THREE.DoubleSide});
+        if (appearance) {
+          geometry.setAttribute('uv', attributes[geometryRole].uv);
+          material.map = this.textures[role + '_appearance'];
+          const scale = appearance.scale;
+          material.color.setRGB(scale, scale, scale);
+          material.onBeforeCompile = shader => {
+            shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', THREE.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )', 'texture2D( map, vec2(vMapUv.x, (vMapUv.y + (gl_FrontFacing ? 1.0 : 0.0)) * 0.5) )'));
+          };
+          material.customProgramCacheKey = () => 'cycles-two-sided-atlas-v1';
+        }
         const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
         scene.add(new THREE.Mesh(geometry, material));
         const floor = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize, spec.shadowSize), new THREE.MeshBasicMaterial({map: this.textures[geometryRole]}));
@@ -219,7 +242,19 @@ class ShapeRow {
       r.setSize(size, size, false); r.render(view.scene, camera);
       if (view.canvas.width !== size) {view.canvas.width = size; view.canvas.height = size;}
       view.canvas.getContext('2d', {alpha: false}).drawImage(r.domElement, 0, 0);
-      view.image.style.opacity = '0';
+      if (!view.shown) {
+        // Fade the completed 3D frame over the still-visible original image.
+        // Keeping the image opaque underneath avoids a flash of white mid-fade.
+        view.canvas.getBoundingClientRect(); view.canvas.style.opacity = '1'; view.shown = true;
+        const finishFade = () => {
+          if (this.disposed || !view.canvas.isConnected) return;
+          if (Number(getComputedStyle(view.canvas).opacity) >= .999) {
+            view.image.style.opacity = '0'; cancelAnimationFrame(view.fadeFrame);
+          } else view.fadeFrame = requestAnimationFrame(finishFade);
+        };
+        view.canvas.addEventListener('transitionend', finishFade, {once:true, signal:this.abort.signal});
+        finishFade();
+      }
       view.signature = signature;
     }
     this.root.dataset.viewYaw = this.state.yaw.toFixed(5); this.root.dataset.viewZoom = this.state.zoom.toFixed(5);
@@ -237,6 +272,7 @@ class ShapeRow {
   dispose() {
     this.disposed = true; clearTimeout(this.releaseTimer); this.abort.abort(); this.observer.disconnect(); this.resize.disconnect(); this.release();
     for (const view of this.views) {
+      cancelAnimationFrame(view.fadeFrame);
       view.canvas.remove(); view.image.style.opacity = ''; view.element.classList.remove('interactive-3d-panel');
     }
     Object.values(this.textures || {}).forEach(texture => texture.dispose()); this.controls?.remove();
@@ -253,7 +289,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/all/manifest.json?v=20261205'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
