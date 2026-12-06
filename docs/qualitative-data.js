@@ -1033,6 +1033,36 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
+          "id": "pointcloud_scape_r_c024_p07_ensemble6",
+          "name": "mesh064 → mesh061",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c030_p02_ensemble6",
+          "name": "mesh067 → mesh063",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/diff3f.webp"
+          ]
+        },
+        {
+          "id": "pointcloud_scape_r_c012_p07_ensemble6",
+          "name": "mesh068 → mesh056",
+          "images": [
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/diff3f.webp"
+          ]
+        },
+        {
           "id": "pointcloud_scape_r_c017_p04_ensemble6",
           "name": "mesh065 → mesh058",
           "images": [
@@ -1090,36 +1120,6 @@ window.GTM_QUALITATIVE = {
             "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/ours.webp",
             "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/cao_bernard.webp",
             "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c026_p05_ensemble6/diff3f.webp"
-          ]
-        },
-        {
-          "id": "pointcloud_scape_r_c024_p07_ensemble6",
-          "name": "mesh064 → mesh061",
-          "images": [
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/target.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/ours.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/cao_bernard.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c024_p07_ensemble6/diff3f.webp"
-          ]
-        },
-        {
-          "id": "pointcloud_scape_r_c030_p02_ensemble6",
-          "name": "mesh067 → mesh063",
-          "images": [
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/target.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/ours.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/cao_bernard.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c030_p02_ensemble6/diff3f.webp"
-          ]
-        },
-        {
-          "id": "pointcloud_scape_r_c012_p07_ensemble6",
-          "name": "mesh068 → mesh056",
-          "images": [
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/target.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/ours.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/cao_bernard.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c012_p07_ensemble6/diff3f.webp"
           ]
         },
         {
