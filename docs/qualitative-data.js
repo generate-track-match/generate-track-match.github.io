@@ -745,6 +745,272 @@ window.GTM_QUALITATIVE = {
       ]
     },
     {
+      "id": "shrec07-surface",
+      "label": "SHREC07",
+      "count": 15,
+      "columns": [
+        "Target",
+        "Ours",
+        "ULRSSM",
+        "Diff3F",
+        "DiffuMatch",
+        "SGMatch",
+        "GAMMA"
+      ],
+      "pairs": [
+        {
+          "id": "shrec07_a10_c078_p04",
+          "name": "Horse to giraffe",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c077_p01",
+          "name": "Dog to pig",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c030_p01",
+          "name": "Rectangular table to circular table",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/sgmatch.webp",
+            null
+          ],
+          "unavailable": {
+            "6": "Unsupported for chairs and tables"
+          }
+        },
+        {
+          "id": "shrec07_a10_c057_p03",
+          "name": "Armadillo",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c021_p01",
+          "name": "Chair to chair",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/sgmatch.webp",
+            null
+          ],
+          "unavailable": {
+            "6": "Unsupported for chairs and tables"
+          }
+        },
+        {
+          "id": "shrec07_a10_c078_p06",
+          "name": "Horse to cow · 397 → 391",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c077_p02",
+          "name": "Camel to canid · 393 → 384",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c079_p00",
+          "name": "Horse to camel · 397 → 393",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c079_p02",
+          "name": "Lion to horse · 398 → 397",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c078_p01",
+          "name": "Dog to pig · 399 → 388",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c077_p04",
+          "name": "Pig to bull · 388 → 386",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c078_p05",
+          "name": "Horse to cow · 395 → 391",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c078_p02",
+          "name": "Pig to dog · 392 → 389",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c078_p07",
+          "name": "Lion to pig · 398 → 392",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/gamma.webp"
+          ],
+          "unavailable": {}
+        },
+        {
+          "id": "shrec07_a10_c077_p06",
+          "name": "Giraffe to pig · 390 → 388",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ulrssm.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diff3f.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diffumatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/sgmatch.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/gamma.webp"
+          ],
+          "unavailable": {}
+        }
+      ],
+      "evaluation": {
+        "description": "Mean geodesic error × 100 on sparse semantic landmarks, after normalizing the target to unit area, averaged equally over pairs. Lower is better. These are 15 selected examples, not the full SHREC07 benchmark.",
+        "note": "GTM uses six seeds. GAMMA supports the 13 animal pairs; its fitting loss masks missing target joints to avoid NaNs. The chair and table pairs are unsupported.",
+        "rows": [
+          {
+            "method": "ulrssm",
+            "all15": 26.428867593654605,
+            "common13": 22.382753782198975
+          },
+          {
+            "method": "diff3f",
+            "all15": 21.78178783742365,
+            "common13": 18.21109196871111
+          },
+          {
+            "method": "diffumatch",
+            "all15": 27.933771776402267,
+            "common13": 29.690123302733145
+          },
+          {
+            "method": "sgmatch",
+            "all15": 16.642849756022876,
+            "common13": 12.92936981691287
+          },
+          {
+            "method": "gamma",
+            "all15": null,
+            "common13": 28.554683962345116
+          },
+          {
+            "method": "GTM",
+            "all15": 4.273349889237864,
+            "common13": 4.5307345877851315
+          }
+        ]
+      }
+    },
+    {
       "id": "smal_r-surface",
       "label": "SMAL",
       "count": 15,
@@ -1233,272 +1499,6 @@ window.GTM_QUALITATIVE = {
           ]
         }
       ]
-    },
-    {
-      "id": "shrec07-surface",
-      "label": "SHREC07",
-      "count": 15,
-      "columns": [
-        "Target",
-        "Ours",
-        "ULRSSM",
-        "Diff3F",
-        "DiffuMatch",
-        "SGMatch",
-        "GAMMA"
-      ],
-      "pairs": [
-        {
-          "id": "shrec07_a10_c078_p04",
-          "name": "Horse to giraffe",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p04/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c077_p01",
-          "name": "Dog to pig",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p01/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c030_p01",
-          "name": "Rectangular table to circular table",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c030_p01/sgmatch.webp",
-            null
-          ],
-          "unavailable": {
-            "6": "Unsupported for chairs and tables"
-          }
-        },
-        {
-          "id": "shrec07_a10_c057_p03",
-          "name": "Armadillo",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c057_p03/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c021_p01",
-          "name": "Chair to chair",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/sgmatch.webp",
-            null
-          ],
-          "unavailable": {
-            "6": "Unsupported for chairs and tables"
-          }
-        },
-        {
-          "id": "shrec07_a10_c078_p06",
-          "name": "Horse to cow · 397 → 391",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c077_p02",
-          "name": "Camel to canid · 393 → 384",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c079_p00",
-          "name": "Horse to camel · 397 → 393",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c079_p02",
-          "name": "Lion to horse · 398 → 397",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c078_p01",
-          "name": "Dog to pig · 399 → 388",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c077_p04",
-          "name": "Pig to bull · 388 → 386",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c078_p05",
-          "name": "Horse to cow · 395 → 391",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c078_p02",
-          "name": "Pig to dog · 392 → 389",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c078_p07",
-          "name": "Lion to pig · 398 → 392",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/gamma.webp"
-          ],
-          "unavailable": {}
-        },
-        {
-          "id": "shrec07_a10_c077_p06",
-          "name": "Giraffe to pig · 390 → 388",
-          "images": [
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/target.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ours.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ulrssm.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diff3f.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/diffumatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/sgmatch.webp",
-            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/gamma.webp"
-          ],
-          "unavailable": {}
-        }
-      ],
-      "evaluation": {
-        "description": "Mean geodesic error × 100 on sparse semantic landmarks, after normalizing the target to unit area, averaged equally over pairs. Lower is better. These are 15 selected examples, not the full SHREC07 benchmark.",
-        "note": "GTM uses six seeds. GAMMA supports the 13 animal pairs; its fitting loss masks missing target joints to avoid NaNs. The chair and table pairs are unsupported.",
-        "rows": [
-          {
-            "method": "ulrssm",
-            "all15": 26.428867593654605,
-            "common13": 22.382753782198975
-          },
-          {
-            "method": "diff3f",
-            "all15": 21.78178783742365,
-            "common13": 18.21109196871111
-          },
-          {
-            "method": "diffumatch",
-            "all15": 27.933771776402267,
-            "common13": 29.690123302733145
-          },
-          {
-            "method": "sgmatch",
-            "all15": 16.642849756022876,
-            "common13": 12.92936981691287
-          },
-          {
-            "method": "gamma",
-            "all15": null,
-            "common13": 28.554683962345116
-          },
-          {
-            "method": "GTM",
-            "all15": 4.273349889237864,
-            "common13": 4.5307345877851315
-          }
-        ]
-      }
     }
   ]
 };
