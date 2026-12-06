@@ -7,6 +7,14 @@ import {shapeCenter} from './shape-center.js';
 const controllers = new Map();
 const payloads = new Map();
 const geometries = new Map();
+const comparisonZoom = {
+  'topkids-surface': 1.265,
+  'dt4d_r_inter-surface': 1.265,
+  'shrec07-surface': 1.265,
+  'smal_r-surface': 1.38,
+  'scape_r-surface': 1.265,
+  'scape_r-pointcloud': 1.265
+};
 let renderer;
 let config;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -95,7 +103,7 @@ function studioLighting(scene, spec) {
 class ShapeRow {
   constructor(root, route, kind) {
     this.root = root; this.route = route; this.id = route.model; this.kind = kind; this.views = [];
-    this.defaultZoom = kind === 'comparison' && root.parentElement.dataset.benchmark !== 'objaverse-surface' ? 1.15 : 1;
+    this.defaultZoom = kind === 'comparison' ? (comparisonZoom[root.parentElement.dataset.benchmark] ?? 1) : 1;
     this.state = {yaw: 0, pitch: 0, zoom: this.defaultZoom};
     this.abort = new AbortController(); this.disposed = false; this.visible = false;
     root.dataset.interactive3d = 'waiting';
