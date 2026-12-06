@@ -43,7 +43,7 @@ async function loadBinary(model) {
     if (buffer.byteLength !== model.bytes) throw Error('Incomplete geometry');
     const arrays = {};
     for (const [name, spec] of Object.entries(model.arrays)) {
-      arrays[name] = new (spec.type === 'u32' ? Uint32Array : spec.type === 'u16' ? Uint16Array : Float32Array)(buffer, spec.offset, spec.length);
+      arrays[name] = new (spec.type === 'u32' ? Uint32Array : spec.type === 'u16' ? Uint16Array : spec.type === 'u8' ? Uint8Array : Float32Array)(buffer, spec.offset, spec.length);
     }
     return arrays;
 }
@@ -62,11 +62,31 @@ async function loadModel(id) {
       shadows[role] = data.image;
       centers[role] = data.center;
     }));
-    const appearances = {};
+    const appearances = {}, coverage = {};
+    if (model.fallback) {
+      const colors = await loadBinary(model.fallback);
+      for (const [role, values] of Object.entries(colors)) {
+        if (model.fallback.encoding === 'rgb-planar-delta-u8') {
+          const count = values.length / 3, decoded = new Uint8Array(values.length);
+          for (let channel = 0; channel < 3; channel++) {
+            let previous = 0;
+            for (let i = 0; i < count; i++) {
+              previous = (previous + values[channel * count + i]) & 255;
+              decoded[i * 3 + channel] = previous;
+            }
+          }
+          arrays['fallback_' + role] = decoded;
+        } else arrays['fallback_' + role] = values;
+      }
+    }
+    await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
+      if (!geometry.coverage) return;
+      const image = new Image(); image.src = geometry.coverage; await image.decode(); coverage[role] = image;
+    }));
     await Promise.all(Object.entries(model.appearance || {}).map(async ([role, spec]) => {
       const image = new Image(); image.src = spec.texture; await image.decode(); appearances[role] = image;
     }));
-    return {model, arrays, shadows, appearances, centers};
+    return {model, arrays, shadows, appearances, coverage, centers};
   });
 }
 
@@ -89,7 +109,7 @@ class ShapeRow {
     if (this.loading || this.loaded || this.disposed) return;
     this.loading = true;
     try {
-      const {model, arrays, shadows, appearances, centers} = await loadModel(this.id);
+      const {model, arrays, shadows, appearances, coverage, centers} = await loadModel(this.id);
       if (this.disposed || !this.visible || !this.root.isConnected) return;
       getRenderer(); this.model = model; this.textures = {};
       for (const [role, image] of Object.entries(shadows)) {
@@ -100,6 +120,12 @@ class ShapeRow {
         const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace;
         texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; texture.needsUpdate = true;
         this.textures[role + '_appearance'] = texture;
+      }
+      for (const [role, image] of Object.entries(coverage)) {
+        const texture = new THREE.Texture(image);
+        texture.colorSpace = THREE.NoColorSpace; texture.generateMipmaps = false;
+        texture.minFilter = THREE.LinearFilter; texture.needsUpdate = true;
+        this.textures[role + '_coverage'] = texture;
       }
       const panels = this.kind === 'video'
         ? [['ours', this.root.querySelector('.example-source .example-media')], ['target', this.root.querySelector('.example-target .example-media')]]
@@ -133,10 +159,36 @@ class ShapeRow {
           material.map = this.textures[role + '_appearance'];
           const scale = appearance.scale;
           material.color.setRGB(scale, scale, scale);
+          const fallback = arrays['fallback_' + role];
+          const coverageTexture = this.textures[geometryRole + '_coverage'];
+          if (fallback && coverageTexture) {
+            const vertexMap = arrays[geometryRole + '_vertexMap'];
+            const colors = new Float32Array(positions.length);
+            for (let i = 0; i < vertexMap.length; i++) for (let j = 0; j < 3; j++) {
+              colors[i * 3 + j] = linear(fallback[vertexMap[i] * 3 + j] / 255) * model.fallback.scale;
+            }
+            geometry.setAttribute('bakeFallback', new THREE.BufferAttribute(colors, 3));
+          }
           material.onBeforeCompile = shader => {
             shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', THREE.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )', 'texture2D( map, vec2(vMapUv.x, (vMapUv.y + (gl_FrontFacing ? 1.0 : 0.0)) * 0.5) )'));
+            if (fallback && coverageTexture) {
+              shader.uniforms.bakeCoverage = {value: coverageTexture};
+              shader.uniforms.bakeScale = {value: scale};
+              shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bakeFallback;\nvarying vec3 vBakeFallback;')
+                .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBakeFallback = bakeFallback;');
+              shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bakeCoverage;\nuniform float bakeScale;\nvarying vec3 vBakeFallback;')
+                .replace('diffuseColor *= sampledDiffuseColor;', `
+                  float coverage = texture2D(bakeCoverage, vMapUv).r;
+                  vec3 fallbackColor = vBakeFallback / bakeScale;
+                  float bakedLight = max(sampledDiffuseColor.r, max(sampledDiffuseColor.g, sampledDiffuseColor.b)) * bakeScale;
+                  float unresolved = 1.0 - smoothstep(0.0005, 0.003, bakedLight);
+                  sampledDiffuseColor.rgb += (1.0 - coverage) * fallbackColor;
+                  sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, fallbackColor, unresolved);
+                  diffuseColor *= sampledDiffuseColor;
+                `);
+            }
           };
-          material.customProgramCacheKey = () => 'cycles-two-sided-atlas-v1';
+          material.customProgramCacheKey = () => fallback && coverageTexture ? 'cycles-two-sided-coverage-v3' : 'cycles-two-sided-atlas-v1';
         }
         const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
         scene.add(new THREE.Mesh(geometry, material));
@@ -303,7 +355,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-golem-texture-fix'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-surface-coverage'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
