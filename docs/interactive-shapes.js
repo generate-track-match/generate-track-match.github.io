@@ -2,8 +2,8 @@ import * as THREE from './vendor/three-0.187.0/three.module.min.js';
 import {shapeCenter} from './shape-center.js';
 
 // One WebGL context serves the visible panels. Idle panels retain their last frame.
-// Surface textures bake the original XYZ colors and Cycles shading together.
-// Point clouds retain their original colored, disconnected glyphs.
+// Original vertex colors are lit directly; surfaces have no UVs or baked textures.
+// Point clouds retain their original disconnected glyphs and per-point colors.
 const controllers = new Map();
 const payloads = new Map();
 const geometries = new Map();
@@ -11,8 +11,6 @@ let renderer;
 let config;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const linear = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
-// Keep tiny point-cloud glyphs readable where their vertex samples are occluded.
-const minimumIllumination = .35;
 function getRenderer() {
   if (!renderer) {
     renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
@@ -20,6 +18,8 @@ function getRenderer() {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
     renderer.setClearColor(0xffffff, 1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.VSMShadowMap;
   }
   return renderer;
 }
@@ -50,44 +50,46 @@ async function loadBinary(model) {
 async function loadModel(id) {
   return cached(payloads, id, 2, async () => {
     const model = config.models[id];
-    const arrays = model.binary ? await loadBinary(model) : {}, shadows = {}, centers = {};
+    const arrays = await loadBinary(model), centers = {};
     await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
       const data = await cached(geometries, geometry.id, 6, async () => {
         const arrays = await loadBinary(geometry);
-        const image = new Image(); image.src = geometry.shadow; await image.decode();
+        const mesh = new THREE.BufferGeometry();
+        mesh.setAttribute('position', new THREE.BufferAttribute(arrays.positions, 3));
+        mesh.setIndex(new THREE.BufferAttribute(arrays.indices, 1));
+        mesh.computeVertexNormals();
+        arrays.normals = mesh.getAttribute('normal').array;
+        mesh.dispose();
         const center = shapeCenter(arrays.positions, arrays.indices, model.modality === 'pointcloud');
-        return {arrays, image, center};
+        return {arrays, center};
       });
       for (const [name, array] of Object.entries(data.arrays)) arrays[role + '_' + name] = array;
-      shadows[role] = data.image;
       centers[role] = data.center;
     }));
-    const appearances = {}, coverage = {};
-    if (model.fallback) {
-      const colors = await loadBinary(model.fallback);
-      for (const [role, values] of Object.entries(colors)) {
-        if (model.fallback.encoding === 'rgb-planar-delta-u8') {
-          const count = values.length / 3, decoded = new Uint8Array(values.length);
-          for (let channel = 0; channel < 3; channel++) {
-            let previous = 0;
-            for (let i = 0; i < count; i++) {
-              previous = (previous + values[channel * count + i]) & 255;
-              decoded[i * 3 + channel] = previous;
-            }
-          }
-          arrays['fallback_' + role] = decoded;
-        } else arrays['fallback_' + role] = values;
-      }
-    }
-    await Promise.all(Object.entries(model.geometry).map(async ([role, geometry]) => {
-      if (!geometry.coverage) return;
-      const image = new Image(); image.src = geometry.coverage; await image.decode(); coverage[role] = image;
-    }));
-    await Promise.all(Object.entries(model.appearance || {}).map(async ([role, spec]) => {
-      const image = new Image(); image.src = spec.texture; await image.decode(); appearances[role] = image;
-    }));
-    return {model, arrays, shadows, appearances, coverage, centers};
+    return {model, arrays, centers};
   });
+}
+
+function studioLighting(scene, spec) {
+  scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  key.position.set(-1.5, -2, 8);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = key.shadow.camera.bottom = -2.5;
+  key.shadow.camera.right = key.shadow.camera.top = 2.5;
+  key.shadow.camera.near = .1; key.shadow.camera.far = 20;
+  key.shadow.bias = -.0001; key.shadow.normalBias = .02;
+  key.shadow.radius = 16; key.shadow.blurSamples = 16;
+  // Orbiting changes the view, not the mesh/light relationship. Render the
+  // live shadow map once per scene and regenerate it if either changes.
+  key.shadow.autoUpdate = false; key.shadow.needsUpdate = true;
+  scene.add(key, key.target);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize, spec.shadowSize),
+    new THREE.ShadowMaterial({color: 0x000000, opacity: .24}));
+  floor.position.z = spec.ground; floor.receiveShadow = true;
+  scene.add(floor);
+  return key;
 }
 
 class ShapeRow {
@@ -109,92 +111,38 @@ class ShapeRow {
     if (this.loading || this.loaded || this.disposed) return;
     this.loading = true;
     try {
-      const {model, arrays, shadows, appearances, coverage, centers} = await loadModel(this.id);
+      const {model, arrays, centers} = await loadModel(this.id);
       if (this.disposed || !this.visible || !this.root.isConnected) return;
-      getRenderer(); this.model = model; this.textures = {};
-      for (const [role, image] of Object.entries(shadows)) {
-        const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true;
-        this.textures[role] = texture;
-      }
-      for (const [role, image] of Object.entries(appearances)) {
-        const texture = new THREE.Texture(image); texture.colorSpace = THREE.SRGBColorSpace;
-        texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; texture.needsUpdate = true;
-        this.textures[role + '_appearance'] = texture;
-      }
-      for (const [role, image] of Object.entries(coverage)) {
-        const texture = new THREE.Texture(image);
-        texture.colorSpace = THREE.NoColorSpace; texture.generateMipmaps = false;
-        texture.minFilter = THREE.LinearFilter; texture.needsUpdate = true;
-        this.textures[role + '_coverage'] = texture;
-      }
+      getRenderer(); this.model = model;
       const panels = this.kind === 'video'
         ? [['ours', this.root.querySelector('.example-source .example-media')], ['target', this.root.querySelector('.example-target .example-media')]]
         : [...this.root.querySelectorAll('.comparison-enlarge')].map((el, i) => [this.route.roles[i], el]);
       const attributes = Object.fromEntries(['source', 'target'].map(role => [role, {
         position: new THREE.BufferAttribute(arrays[role + '_positions'], 3),
         index: new THREE.BufferAttribute(arrays[role + '_indices'], 1),
-        uv: arrays[role + '_uv'] ? new THREE.BufferAttribute(arrays[role + '_uv'], 2, !!model.geometry[role].arrays.uv.normalized) : null
+        normal: new THREE.BufferAttribute(arrays[role + '_normals'], 3)
       }]));
       for (const [role, element] of panels) {
         const geometryRole = role === 'target' ? 'target' : 'source';
         const spec = model.geometry[geometryRole];
         const positions = arrays[geometryRole + '_positions'];
-        const lighting = arrays[geometryRole + '_lighting'];
         const originalColors = arrays[role + '_colors'];
-        const appearance = model.appearance?.[role];
+        const colors = new Float32Array(positions.length);
+        for (let i = 0; i < positions.length / 3; i++) {
+          const original = Math.floor(i / spec.repeat) * 3;
+          for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]);
+        }
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', attributes[geometryRole].position);
-        if (!appearance) {
-          const colors = new Float32Array(positions.length);
-          for (let i = 0; i < positions.length / 3; i++) {
-            const original = Math.floor(i / spec.repeat) * 3;
-            for (let j = 0; j < 3; j++) colors[i * 3 + j] = linear(originalColors[original + j]) * Math.max(minimumIllumination, lighting[i * 3 + j]);
-          }
-          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        }
+        geometry.setAttribute('normal', attributes[geometryRole].normal);
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
         geometry.setIndex(attributes[geometryRole].index);
-        const material = new THREE.MeshBasicMaterial({vertexColors: !appearance, side: THREE.DoubleSide});
-        if (appearance) {
-          geometry.setAttribute('uv', attributes[geometryRole].uv);
-          material.map = this.textures[role + '_appearance'];
-          const scale = appearance.scale;
-          material.color.setRGB(scale, scale, scale);
-          const fallback = arrays['fallback_' + role];
-          const coverageTexture = this.textures[geometryRole + '_coverage'];
-          if (fallback && coverageTexture) {
-            const vertexMap = arrays[geometryRole + '_vertexMap'];
-            const colors = new Float32Array(positions.length);
-            for (let i = 0; i < vertexMap.length; i++) for (let j = 0; j < 3; j++) {
-              colors[i * 3 + j] = linear(fallback[vertexMap[i] * 3 + j] / 255) * model.fallback.scale;
-            }
-            geometry.setAttribute('bakeFallback', new THREE.BufferAttribute(colors, 3));
-          }
-          material.onBeforeCompile = shader => {
-            shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', THREE.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )', 'texture2D( map, vec2(vMapUv.x, (vMapUv.y + (gl_FrontFacing ? 1.0 : 0.0)) * 0.5) )'));
-            if (fallback && coverageTexture) {
-              shader.uniforms.bakeCoverage = {value: coverageTexture};
-              shader.uniforms.bakeScale = {value: scale};
-              shader.uniforms.bakeRecoverBlack = {value: spec.uvLayout === 'verified-nonoverlapping' ? 0 : 1};
-              shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bakeFallback;\nvarying vec3 vBakeFallback;')
-                .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBakeFallback = bakeFallback;');
-              shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bakeCoverage;\nuniform float bakeScale;\nuniform float bakeRecoverBlack;\nvarying vec3 vBakeFallback;')
-                .replace('diffuseColor *= sampledDiffuseColor;', `
-                  float coverage = texture2D(bakeCoverage, vMapUv).r;
-                  vec3 fallbackColor = vBakeFallback / bakeScale;
-                  float bakedLight = max(sampledDiffuseColor.r, max(sampledDiffuseColor.g, sampledDiffuseColor.b)) * bakeScale;
-                  float unresolved = bakeRecoverBlack * (1.0 - smoothstep(0.0005, 0.003, bakedLight));
-                  sampledDiffuseColor.rgb += (1.0 - coverage) * fallbackColor;
-                  sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, fallbackColor, unresolved);
-                  diffuseColor *= sampledDiffuseColor;
-                `);
-            }
-          };
-          material.customProgramCacheKey = () => fallback && coverageTexture ? 'cycles-two-sided-coverage-v4' : 'cycles-two-sided-atlas-v1';
-        }
+        const material = new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide});
         const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
-        scene.add(new THREE.Mesh(geometry, material));
-        const floor = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize, spec.shadowSize), new THREE.MeshBasicMaterial({map: this.textures[geometryRole]}));
-        floor.position.z = spec.ground; scene.add(floor);
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.castShadow = true; mesh.receiveShadow = model.modality !== 'pointcloud';
+        scene.add(mesh);
+        const keyLight = studioLighting(scene, spec);
         const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 100); camera.up.set(0, 0, 1);
         const pivot = new THREE.Vector3(...centers[geometryRole]);
         const framing = this.route.views[role];
@@ -207,7 +155,7 @@ class ShapeRow {
         element.title = 'Drag to rotate. Scroll or pinch to zoom. Arrow keys rotate; Home resets.';
         element.setAttribute('aria-roledescription', 'interactive 3D view');
         element.setAttribute('aria-label', `${image.alt} Drag or use arrow keys to rotate. Scroll or pinch to zoom. Home resets. Enter opens the rendered image.`);
-        const view = {role, element, image, canvas, scene, camera, framing, pivot, framingOffset};
+        const view = {role, element, image, canvas, scene, camera, framing, pivot, framingOffset, mesh, keyLight};
         if (previous) Object.assign(previous, view, {signature: null});
         else {this.views.push(view); this.bind(view);}
       }
@@ -218,7 +166,7 @@ class ShapeRow {
       reset.addEventListener('click', () => {this.interact(); this.state = {yaw: 0, pitch: 0, zoom: 1}; this.schedule();}, {signal: this.abort.signal});
       this.controls.append(hint, reset); this.root.append(this.controls);
       }
-      this.loaded = true; this.root.dataset.interactive3d = 'ready'; this.schedule();
+      this.loaded = true; this.root.dataset.rendering = 'vertex-colors-realtime'; this.root.dataset.interactive3d = 'ready'; this.schedule();
     } catch (error) {
       if (!this.disposed) {this.root.dataset.interactive3d = 'unavailable'; console.warn('Interactive shape fallback:', error.message);}
       // Existing images and their enlargement links remain usable if WebGL/assets fail.
@@ -330,10 +278,9 @@ class ShapeRow {
     cancelAnimationFrame(this.frame); this.frame = 0;
     this.loaded = false;
     for (const view of this.views) {
-      view.scene?.traverse(object => {object.geometry?.dispose(); object.material?.dispose();});
-      view.scene = null; view.camera = null; view.signature = null;
+      view.scene?.traverse(object => {object.geometry?.dispose(); object.material?.dispose(); object.shadow?.dispose();});
+      view.scene = null; view.camera = null; view.mesh = null; view.keyLight = null; view.signature = null;
     }
-    Object.values(this.textures || {}).forEach(texture => texture.dispose()); this.textures = {};
     renderer?.renderLists.dispose();
   }
   dispose() {
@@ -342,7 +289,7 @@ class ShapeRow {
       cancelAnimationFrame(view.fadeFrame);
       view.canvas.remove(); view.image.style.opacity = ''; view.element.classList.remove('interactive-3d-panel');
     }
-    Object.values(this.textures || {}).forEach(texture => texture.dispose()); this.controls?.remove();
+    this.controls?.remove();
   }
 }
 
@@ -356,13 +303,14 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-verified-uv'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/realtime/manifest.json?v=20261206-realtime-vertex-v4'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
   window.GTM_3D = {
     cache: () => ({models:payloads.size, shapes:geometries.size}),
     graphics: () => ({...renderer?.info.memory}),
+    rendering: () => [...controllers.values()].filter(c => c.loaded).map(c => ({pair:c.root.parentElement?.dataset.pair, views:c.views.map(v => ({role:v.role, material:v.mesh.material.type, vertexColors:v.mesh.material.vertexColors, colorTexture:!!v.mesh.material.map, castsShadow:v.mesh.castShadow, receivesShadow:v.mesh.receiveShadow, liveShadow:!!v.keyLight.shadow.map, uv:!!v.mesh.geometry.getAttribute('uv')}))})),
     orbits: () => [...controllers.values()].filter(c => c.loaded).map(c => ({pair:c.root.parentElement?.dataset.pair, kind:c.kind, views:c.views.map(v => ({role:v.role, center:v.pivot.toArray(), projectedCenter:v.pivot.clone().project(v.camera).toArray()}))})),
     status: () => [...controllers.values()].map(c => ({id:c.id, pair:c.root.parentElement?.dataset.pair, kind:c.kind, ready:c.root.dataset.interactive3d, loaded:!!c.loaded, views:c.views.length, ...c.state}))
   };
