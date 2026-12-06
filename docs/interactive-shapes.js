@@ -303,7 +303,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-objaverse-replacements'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/uv/manifest.json?v=20261206-golem-texture-fix'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
