@@ -98,6 +98,7 @@ class ShapeRow {
     this.state = {yaw: 0, pitch: 0, zoom: 1};
     this.abort = new AbortController(); this.disposed = false; this.visible = false;
     root.dataset.interactive3d = 'waiting';
+    root.setAttribute('aria-busy', 'true');
     this.observer = new IntersectionObserver(entries => {
       this.visible = entries[0].isIntersecting;
       clearTimeout(this.releaseTimer);
@@ -168,7 +169,7 @@ class ShapeRow {
       }
       this.loaded = true; this.root.dataset.rendering = 'vertex-colors-realtime'; this.root.dataset.interactive3d = 'ready'; this.schedule();
     } catch (error) {
-      if (!this.disposed) {this.root.dataset.interactive3d = 'unavailable'; console.warn('Interactive shape fallback:', error.message);}
+      if (!this.disposed) {this.root.dataset.interactive3d = 'unavailable'; this.root.removeAttribute('aria-busy'); console.warn('Interactive shape fallback:', error.message);}
       // Existing images and their enlargement links remain usable if WebGL/assets fail.
     } finally {this.loading = false;}
   }
@@ -258,8 +259,9 @@ class ShapeRow {
       if (view.canvas.width !== size) {view.canvas.width = size; view.canvas.height = size;}
       view.canvas.getContext('2d', {alpha: false}).drawImage(r.domElement, 0, 0);
       if (!view.shown) {
-        // Fade the completed 3D frame over the still-visible original image.
-        // Keeping the image opaque underneath avoids a flash of white mid-fade.
+        // Replace the loading placeholder only after drawing a complete frame.
+        // The optional image-preview mode retains its original crossfade.
+        view.element.classList.add('is-3d-shown');
         view.canvas.getBoundingClientRect(); view.canvas.style.opacity = '1'; view.shown = true;
         const finishFade = () => {
           if (this.disposed || !view.canvas.isConnected) return;
@@ -272,6 +274,7 @@ class ShapeRow {
       }
       view.signature = signature;
     }
+    if (this.views.every(view => view.shown)) this.root.removeAttribute('aria-busy');
     this.root.dataset.viewYaw = this.state.yaw.toFixed(5); this.root.dataset.viewZoom = this.state.zoom.toFixed(5);
   }
   release() {
@@ -287,7 +290,7 @@ class ShapeRow {
     this.disposed = true; clearTimeout(this.releaseTimer); this.abort.abort(); this.observer.disconnect(); this.resize.disconnect(); this.release();
     for (const view of this.views) {
       cancelAnimationFrame(view.fadeFrame);
-      view.canvas.remove(); view.image.style.opacity = ''; view.element.classList.remove('interactive-3d-panel');
+      view.canvas.remove(); view.image.style.opacity = ''; view.element.classList.remove('interactive-3d-panel', 'is-3d-shown');
     }
     this.controls?.remove();
   }
@@ -300,6 +303,7 @@ function scan() {
     const kind = root.classList.contains('example-slide') ? 'video' : 'comparison';
     const pair = root.parentElement.dataset.pair, route = config[kind][pair];
     if (route) controllers.set(root, new ShapeRow(root, route, kind));
+    else root.dataset.interactive3d = 'unavailable';
   }
 }
 try {
@@ -314,4 +318,4 @@ try {
     orbits: () => [...controllers.values()].filter(c => c.loaded).map(c => ({pair:c.root.parentElement?.dataset.pair, kind:c.kind, views:c.views.map(v => ({role:v.role, center:v.pivot.toArray(), projectedCenter:v.pivot.clone().project(v.camera).toArray()}))})),
     status: () => [...controllers.values()].map(c => ({id:c.id, pair:c.root.parentElement?.dataset.pair, kind:c.kind, ready:c.root.dataset.interactive3d, loaded:!!c.loaded, views:c.views.length, ...c.state}))
   };
-} catch (error) {console.warn('Interactive shape fallback:', error.message);}
+} catch (error) {document.documentElement.dataset.shapePreview = 'image'; console.warn('Interactive shape fallback:', error.message);}

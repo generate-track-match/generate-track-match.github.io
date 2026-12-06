@@ -60,6 +60,11 @@ h1 span { color: var(--accent); }
 .example-slide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); }
 .example-slide-outgoing { position: absolute; inset: 0; }
 .interactive-3d-panel { position: relative; touch-action: none; cursor: grab; }
+/* Keep the original images and their dimensions; optionally hide previews from
+   the first paint, including while the 3D module/manifest is still loading. */
+html[data-shape-preview="loading"] :is(.example-slide, .comparison-slide):not([data-interactive3d="unavailable"]) :is(.example-source .example-media, .example-target .example-media, .comparison-enlarge) { position: relative; }
+html[data-shape-preview="loading"] :is(.example-slide, .comparison-slide):not([data-interactive3d="unavailable"]) :is(.example-source .example-media, .example-target .example-media, .comparison-enlarge) img { opacity: 0 !important; }
+html[data-shape-preview="loading"] :is(.example-slide, .comparison-slide):not([data-interactive3d="unavailable"]) :is(.example-source .example-media, .example-target .example-media, .comparison-enlarge):not(.is-3d-shown)::after { content: "Loading…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 14px / 1.4 Arial, sans-serif; pointer-events: none; }
 .comparison-enlarge.interactive-3d-panel { cursor: grab; }
 .interactive-3d-panel.is-dragging { cursor: grabbing; }
 .interactive-shape-canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; opacity: 0; transition: opacity 180ms ease; }
