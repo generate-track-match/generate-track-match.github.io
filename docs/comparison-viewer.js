@@ -2,10 +2,10 @@
   'use strict';
   const dialog = document.createElement('dialog');
   dialog.className = 'comparison-dialog';
-  dialog.setAttribute('aria-labelledby', 'comparison-viewer-title');
+  dialog.setAttribute('aria-labelledby', 'comparison-viewer-heading');
   dialog.innerHTML = `
     <div class="comparison-dialog-header">
-      <h3 id="comparison-viewer-title"></h3>
+      <h3 id="comparison-viewer-heading">Enlarged comparison<span class="comparison-debug-name"> · <span id="comparison-viewer-title"></span></span></h3>
       <button type="button" data-viewer-close aria-label="Close enlarged image" autofocus>Close ×</button>
     </div>
     <div class="comparison-dialog-tools">

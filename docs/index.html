@@ -1,8 +1,10 @@
 <!doctype html>
 <!-- Set data-shape-preview="image" to restore rendered previews while 3D loads. -->
-<html lang="en" data-shape-preview="loading">
+<html lang="en" data-shape-preview="loading" data-debug-pairs="false">
 <head>
   <meta charset="utf-8">
+  <!-- Append ?debugPairs=1 to show pair names while debugging. -->
+  <script>document.documentElement.dataset.debugPairs = new URLSearchParams(location.search).get('debugPairs') === '1' ? 'true' : 'false';</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Project page for Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation.">
   <title>GTM — Generate, Track, Match</title>
@@ -16,13 +18,13 @@
   <meta name="theme-color" content="#176d72">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="project.css?v=20261206-shrec-baselines">
+  <link rel="stylesheet" href="project.css?v=20261206-debug-pairs">
   <script defer src="project.js?v=20261204-autoplay"></script>
   <script defer src="method-animation.js?v=20261204"></script>
   <script defer src="data.js?v=20261206-scape-figure6"></script>
   <script defer src="objaverse-examples.js?v=20261205-interactive-all"></script>
   <script defer src="qualitative-data.js?v=20261206-shrec-order"></script>
-  <script defer src="comparison-viewer.js?v=20261206-shrec-baselines"></script>
+  <script defer src="comparison-viewer.js?v=20261206-debug-pairs"></script>
   <script defer src="qualitative.js?v=20261206-shrec-baselines"></script>
   <script type="module" src="interactive-shapes.js?v=20261206-category-zoom" onerror="document.documentElement.dataset.shapePreview='image'"></script>
 </head>
