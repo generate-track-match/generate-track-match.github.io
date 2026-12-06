@@ -72,13 +72,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C262",
-          "name": "Neon christmas tree - Day 12",
+          "id": "C900",
+          "name": "Monster Plant",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C262/target.webp",
-            "assets/comparison-rows/objaverse-surface/C262/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C262/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C262/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C900/target.webp",
+            "assets/comparison-rows/objaverse-surface/C900/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C900/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C900/nsr.webp"
           ]
         },
         {
@@ -92,23 +92,23 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C1783",
-          "name": "Birds",
+          "id": "C550",
+          "name": "flower-walk",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C1783/target.webp",
-            "assets/comparison-rows/objaverse-surface/C1783/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C1783/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C1783/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C550/target.webp",
+            "assets/comparison-rows/objaverse-surface/C550/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C550/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C550/nsr.webp"
           ]
         },
         {
-          "id": "C716",
-          "name": "Week 2 Tree Character",
+          "id": "C1289",
+          "name": "Hand with ball",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C716/target.webp",
-            "assets/comparison-rows/objaverse-surface/C716/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C716/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C716/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C1289/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1289/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1289/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1289/nsr.webp"
           ]
         },
         {
@@ -122,13 +122,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C964",
-          "name": "Stylized Falcon",
+          "id": "C1883",
+          "name": "Monster leader game role model",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C964/target.webp",
-            "assets/comparison-rows/objaverse-surface/C964/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C964/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C964/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C1883/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1883/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1883/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1883/nsr.webp"
           ]
         },
         {
@@ -212,13 +212,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C1412",
-          "name": "Rhino Dali style",
+          "id": "C293",
+          "name": "Le twist de Radar le Robot !",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C1412/target.webp",
-            "assets/comparison-rows/objaverse-surface/C1412/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C1412/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C1412/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C293/target.webp",
+            "assets/comparison-rows/objaverse-surface/C293/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C293/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C293/nsr.webp"
           ]
         },
         {
@@ -262,13 +262,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C723",
-          "name": "Warcraft Infernal Concept",
+          "id": "C339",
+          "name": "Vampire Squid",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C723/target.webp",
-            "assets/comparison-rows/objaverse-surface/C723/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C723/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C723/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C339/target.webp",
+            "assets/comparison-rows/objaverse-surface/C339/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C339/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C339/nsr.webp"
           ]
         },
         {
@@ -302,13 +302,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "C800",
-          "name": "Lowpoly Robots",
+          "id": "C075",
+          "name": "Xenorf The Dragon",
           "images": [
-            "assets/comparison-rows/objaverse-surface/C800/target.webp",
-            "assets/comparison-rows/objaverse-surface/C800/ours.webp",
-            "assets/comparison-rows/objaverse-surface/C800/diff3f.webp",
-            "assets/comparison-rows/objaverse-surface/C800/nsr.webp"
+            "assets/comparison-rows/objaverse-surface/C075/target.webp",
+            "assets/comparison-rows/objaverse-surface/C075/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C075/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C075/nsr.webp"
           ]
         }
       ]
