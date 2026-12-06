@@ -1,7 +1,7 @@
 # Interactive geometry and original vertex colors
 
 Both galleries use native indexed geometry and original, unlit correspondence
-colors. The manifest contains 199 model variants and 239 distinct geometries.
+colors. The manifest contains 219 model variants and 261 distinct geometries.
 Gallery routes retain their existing camera framing and per-shape orbit centers.
 
 Each model binary stores the original float32 sRGB colors for every method and

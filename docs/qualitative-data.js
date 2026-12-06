@@ -310,6 +310,106 @@ window.GTM_QUALITATIVE = {
             "assets/comparison-rows/objaverse-surface/C075/diff3f.webp",
             "assets/comparison-rows/objaverse-surface/C075/nsr.webp"
           ]
+        },
+        {
+          "id": "C076",
+          "name": "SpiderDoor",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C076/target.webp",
+            "assets/comparison-rows/objaverse-surface/C076/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C076/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C076/nsr.webp"
+          ]
+        },
+        {
+          "id": "C737",
+          "name": "Space Dragon",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C737/target.webp",
+            "assets/comparison-rows/objaverse-surface/C737/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C737/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C737/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1899",
+          "name": "Animated Snake",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1899/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1899/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1899/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1899/nsr.webp"
+          ]
+        },
+        {
+          "id": "C450",
+          "name": "snake creature",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C450/target.webp",
+            "assets/comparison-rows/objaverse-surface/C450/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C450/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C450/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1760",
+          "name": "Cave Story: HD Quote",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1760/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1760/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1760/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1760/nsr.webp"
+          ]
+        },
+        {
+          "id": "C439",
+          "name": "Reborn Dragon Fly",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C439/target.webp",
+            "assets/comparison-rows/objaverse-surface/C439/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C439/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C439/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1425",
+          "name": "Joye",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1425/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1425/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1425/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1425/nsr.webp"
+          ]
+        },
+        {
+          "id": "C1759",
+          "name": "Animated Crab",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C1759/target.webp",
+            "assets/comparison-rows/objaverse-surface/C1759/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C1759/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C1759/nsr.webp"
+          ]
+        },
+        {
+          "id": "C072",
+          "name": "Scorpionfly Attack",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C072/target.webp",
+            "assets/comparison-rows/objaverse-surface/C072/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C072/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C072/nsr.webp"
+          ]
+        },
+        {
+          "id": "C206",
+          "name": "It's finally spring! 2021 Edition (Blender 3d)",
+          "images": [
+            "assets/comparison-rows/objaverse-surface/C206/target.webp",
+            "assets/comparison-rows/objaverse-surface/C206/ours.webp",
+            "assets/comparison-rows/objaverse-surface/C206/diff3f.webp",
+            "assets/comparison-rows/objaverse-surface/C206/nsr.webp"
+          ]
         }
       ]
     },
@@ -1193,6 +1293,106 @@ window.GTM_QUALITATIVE = {
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/ours.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/spec_icp.webp",
             "assets/comparison-rows/shrec07-surface/shrec07_a10_c021_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c078_p06",
+          "name": "Horse to cow · 397 → 391",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p06/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c077_p02",
+          "name": "Camel to canid · 393 → 384",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p02/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c079_p00",
+          "name": "Horse to camel · 397 → 393",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p00/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c079_p02",
+          "name": "Lion to horse · 398 → 397",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c079_p02/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c078_p01",
+          "name": "Dog to pig · 399 → 388",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p01/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c077_p04",
+          "name": "Pig to bull · 388 → 386",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p04/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c078_p05",
+          "name": "Horse to cow · 395 → 391",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p05/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c078_p02",
+          "name": "Pig to dog · 392 → 389",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p02/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c078_p07",
+          "name": "Lion to pig · 398 → 392",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c078_p07/zoomout.webp"
+          ]
+        },
+        {
+          "id": "shrec07_a10_c077_p06",
+          "name": "Giraffe to pig · 390 → 388",
+          "images": [
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/target.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/ours.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/spec_icp.webp",
+            "assets/comparison-rows/shrec07-surface/shrec07_a10_c077_p06/zoomout.webp"
           ]
         }
       ]
