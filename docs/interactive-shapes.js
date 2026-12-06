@@ -95,7 +95,8 @@ function studioLighting(scene, spec) {
 class ShapeRow {
   constructor(root, route, kind) {
     this.root = root; this.route = route; this.id = route.model; this.kind = kind; this.views = [];
-    this.state = {yaw: 0, pitch: 0, zoom: 1};
+    this.defaultZoom = kind === 'comparison' && root.parentElement.dataset.benchmark !== 'objaverse-surface' ? 1.15 : 1;
+    this.state = {yaw: 0, pitch: 0, zoom: this.defaultZoom};
     this.abort = new AbortController(); this.disposed = false; this.visible = false;
     root.dataset.interactive3d = 'waiting';
     root.setAttribute('aria-busy', 'true');
@@ -164,7 +165,7 @@ class ShapeRow {
       this.controls = document.createElement('div'); this.controls.className = 'interactive-3d-controls';
       const hint = document.createElement('span'); hint.textContent = '3D · Drag to rotate';
       const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Reset view';
-      reset.addEventListener('click', () => {this.interact(); this.state = {yaw: 0, pitch: 0, zoom: 1}; this.schedule();}, {signal: this.abort.signal});
+      reset.addEventListener('click', () => {this.interact(); this.state = {yaw: 0, pitch: 0, zoom: this.defaultZoom}; this.schedule();}, {signal: this.abort.signal});
       this.controls.append(hint, reset); this.root.append(this.controls);
       }
       this.loaded = true; this.root.dataset.rendering = 'vertex-colors-realtime'; this.root.dataset.interactive3d = 'ready'; this.schedule();
@@ -218,7 +219,7 @@ class ShapeRow {
     el.addEventListener('keydown', event => {
       if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(event.key)) return;
       event.preventDefault(); this.interact();
-      if (event.key === 'Home') this.state = {yaw: 0, pitch: 0, zoom: 1};
+      if (event.key === 'Home') this.state = {yaw: 0, pitch: 0, zoom: this.defaultZoom};
       if (event.key === 'ArrowLeft') this.state.yaw -= .12;
       if (event.key === 'ArrowRight') this.state.yaw += .12;
       if (event.key === 'ArrowUp') this.state.pitch = clamp(this.state.pitch + .12, -1.3, 1.3);
