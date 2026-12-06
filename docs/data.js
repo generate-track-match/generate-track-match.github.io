@@ -1147,6 +1147,24 @@ window.GTM_DATA = {
           "singlePoster": "assets/videos/pointcloud_scape_r_c039_p01/single.webp",
           "sourceImage": "assets/video-correspondences/pointcloud_scape_r_c039_p01/source-soft-shadow.svg",
           "targetImage": "assets/video-correspondences/pointcloud_scape_r_c039_p01/target-soft-shadow.svg"
+        },
+        {
+          "id": "pointcloud_scape_r_c029_p05",
+          "name": "mesh062 → mesh063",
+          "shortId": "",
+          "single": "assets/videos/pointcloud_scape_r_c029_p05/single.mp4",
+          "singlePoster": "assets/videos/pointcloud_scape_r_c029_p05/single.webp",
+          "sourceImage": "assets/video-correspondences/pointcloud_scape_r_c029_p05/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/pointcloud_scape_r_c029_p05/target-soft-shadow.svg"
+        },
+        {
+          "id": "pointcloud_scape_r_c029_p07",
+          "name": "mesh064 → mesh063",
+          "shortId": "",
+          "single": "assets/videos/pointcloud_scape_r_c029_p07/single.mp4",
+          "singlePoster": "assets/videos/pointcloud_scape_r_c029_p07/single.webp",
+          "sourceImage": "assets/video-correspondences/pointcloud_scape_r_c029_p07/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/pointcloud_scape_r_c029_p07/target-soft-shadow.svg"
         }
       ]
     },
