@@ -1273,6 +1273,60 @@ window.GTM_DATA = {
           "singlePoster": "assets/videos/triplets_51_110__92_parrot_swing__A/single.webp",
           "sourceImage": "assets/video-correspondences/triplets_51_110__92_parrot_swing__A/source-soft-shadow.svg",
           "targetImage": "assets/video-correspondences/triplets_51_110__92_parrot_swing__A/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_51_110__83_wheel_rope__A",
+          "name": "Wheel Rope",
+          "shortId": "",
+          "single": "assets/videos/triplets_51_110__83_wheel_rope__A/single.mp4",
+          "singlePoster": "assets/videos/triplets_51_110__83_wheel_rope__A/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_51_110__83_wheel_rope__A/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_51_110__83_wheel_rope__A/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_51_110__69_bulb_planter__A",
+          "name": "Bulb Planter",
+          "shortId": "",
+          "single": "assets/videos/triplets_51_110__69_bulb_planter__A/single.mp4",
+          "singlePoster": "assets/videos/triplets_51_110__69_bulb_planter__A/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_51_110__69_bulb_planter__A/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_51_110__69_bulb_planter__A/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_51_110__51_frog_mushroom__A",
+          "name": "Frog Mushroom",
+          "shortId": "",
+          "single": "assets/videos/triplets_51_110__51_frog_mushroom__A/single.mp4",
+          "singlePoster": "assets/videos/triplets_51_110__51_frog_mushroom__A/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_51_110__51_frog_mushroom__A/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_51_110__51_frog_mushroom__A/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_51_110__84_vase_vine__A",
+          "name": "Vase Vine",
+          "shortId": "",
+          "single": "assets/videos/triplets_51_110__84_vase_vine__A/single.mp4",
+          "singlePoster": "assets/videos/triplets_51_110__84_vase_vine__A/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_51_110__84_vase_vine__A/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_51_110__84_vase_vine__A/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_51_110__105_hourglass_corkscrew__B",
+          "name": "Hourglass Corkscrew",
+          "shortId": "",
+          "single": "assets/videos/triplets_51_110__105_hourglass_corkscrew__B/single.mp4",
+          "singlePoster": "assets/videos/triplets_51_110__105_hourglass_corkscrew__B/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_51_110__105_hourglass_corkscrew__B/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_51_110__105_hourglass_corkscrew__B/target-soft-shadow.svg"
+        },
+        {
+          "id": "triplets_earlier__47_fork_pasta__B",
+          "name": "Fork Pasta",
+          "shortId": "",
+          "single": "assets/videos/triplets_earlier__47_fork_pasta__B/single.mp4",
+          "singlePoster": "assets/videos/triplets_earlier__47_fork_pasta__B/single.webp",
+          "sourceImage": "assets/video-correspondences/triplets_earlier__47_fork_pasta__B/source-soft-shadow.svg",
+          "targetImage": "assets/video-correspondences/triplets_earlier__47_fork_pasta__B/target-soft-shadow.svg"
         }
       ]
     },

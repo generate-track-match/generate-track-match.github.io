@@ -1,6 +1,6 @@
 # Interactive surface appearance
 
-`manifest.json` covers all 132 video pairs and 103 qualitative comparison rows.
+`manifest.json` covers all 138 video pairs and 103 qualitative comparison rows.
 Each surface panel uses its original correspondence colors baked together with
 diffuse lighting in the original Blender Cycles studio setup. Separate front and
 back appearance atlases support two-sided surfaces when the camera rotates.
