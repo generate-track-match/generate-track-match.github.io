@@ -983,16 +983,16 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "surface_scape_r_c034_p01_ensemble6",
-          "name": "mesh058 → mesh065",
+          "id": "surface_scape_r_c017_p05_ensemble6",
+          "name": "mesh066 → mesh058",
           "images": [
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/target.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/ours.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/ulrssm.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/diff3f.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/diffumatch.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/sgmatch.webp",
-            "assets/comparison-rows/scape_r-surface/surface_scape_r_c034_p01_ensemble6/gamma.webp"
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/ulrssm.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/diff3f.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/diffumatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/sgmatch.webp",
+            "assets/comparison-rows/scape_r-surface/surface_scape_r_c017_p05_ensemble6/gamma.webp"
           ]
         },
         {
@@ -1173,13 +1173,13 @@ window.GTM_QUALITATIVE = {
           ]
         },
         {
-          "id": "pointcloud_scape_r_c034_p01_ensemble6",
-          "name": "mesh058 → mesh065",
+          "id": "pointcloud_scape_r_c017_p05_ensemble6",
+          "name": "mesh066 → mesh058",
           "images": [
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/target.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/ours.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/cao_bernard.webp",
-            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c034_p01_ensemble6/diff3f.webp"
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p05_ensemble6/target.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p05_ensemble6/ours.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p05_ensemble6/cao_bernard.webp",
+            "assets/comparison-rows/scape_r-pointcloud/pointcloud_scape_r_c017_p05_ensemble6/diff3f.webp"
           ]
         },
         {

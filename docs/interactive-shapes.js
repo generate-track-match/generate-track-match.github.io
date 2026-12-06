@@ -307,7 +307,7 @@ function scan() {
   }
 }
 try {
-  const response = await fetch('assets/interactive/realtime/manifest.json?v=20261206-shrec-baselines'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
+  const response = await fetch('assets/interactive/realtime/manifest.json?v=20261206-scape-replace'); if (!response.ok) throw Error('Model manifest unavailable'); config = await response.json();
   const observer = new MutationObserver(scan); observer.observe(document.querySelector('main'), {childList: true, subtree: true}); scan();
   document.addEventListener('visibilitychange', () => controllers.forEach(controller => controller.schedule()));
   window.addEventListener('scroll', () => controllers.forEach(controller => controller.schedule()), {passive:true, capture:true});
